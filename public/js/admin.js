@@ -31,8 +31,14 @@
     var sym = ADMIN_CURRENCY_SYMBOL;
     if (currency === 'eur') sym = '\u20AC';
     else if (currency === 'usd') sym = '$';
+    else if (currency === 'dzd') sym = 'DA';
     else if (ADMIN_CURRENCY_SYMBOL) sym = ADMIN_CURRENCY_SYMBOL;
-    return sym + ((parseInt(cents, 10) || 0) / 100).toFixed(2);
+    var v = (parseInt(cents, 10) || 0) / 100;
+    if (currency === 'dzd') {
+      var parts = v.toFixed(2).split('.');
+      return sym + '\u00A0' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + (parts[1] === '00' ? '' : ',' + parts[1]);
+    }
+    return sym + v.toFixed(2);
   }
   var ADMIN_CURRENCY_SYMBOL = '';
   function dollars(cents) {
@@ -1242,6 +1248,7 @@
       '<td data-label="Articles">' + count + '</td>' +
       '<td data-label="Total">' + money(o.total_cents, o.currency) + '</td>' +
       '<td data-label="Paiement"><span class="' + payClass(o.status) + '">' + statusLabel(o.status) + '</span>' +
+      (o.payment_flow === 'ccp_transfer' ? '<br><small>Virement CCP' + (o.transfer_reported_at && o.status === 'pending' ? ' · reçu envoyé' : '') + (o.transfer_verified_at ? ' · vérifié' : '') + '</small>' : '') +
       (o.refunded_cents>0&&o.refunded_cents<o.total_cents?'<br><small>Remboursement partiel : '+money(o.refunded_cents,o.currency)+'</small>':'')+'</td>' +
       '<td data-label="Exp\u00e9dition"><span class="badge ' + shipClass(o.shipping_status) + '">' + (['pending','abandoned','payment_failed'].includes(o.status) ? 'Aucune expédition — paiement non confirmé' : shipLabel(o.shipping_status)) + '</span>' +
       (o.tracking_number ? '<br><small style="color:#8a7d66;">' + esc(o.tracking_number) + '</small>' : '') + '</td>' +
@@ -1338,6 +1345,17 @@
       (o.tax_cents > 0 ? '<tr><td>Taxe</td><td>' + money(o.tax_cents, o.currency) + '</td></tr>' : '') +
       '<tr><td><strong>' + (['paid','refunded'].includes(o.status) || o.paid_at ? 'Montant réglé' : 'Montant de la tentative') + '</strong></td><td><strong>' + money(o.total_cents, o.currency) + '</strong></td></tr>' +
       (o.refunded_cents > 0 ? '<tr><td>Remboursements confirmés</td><td>' + money(o.refunded_cents,o.currency) + '</td></tr><tr><td>Solde remboursable</td><td>' + money(Math.max(0,o.total_cents-o.refunded_cents),o.currency) + '</td></tr>' : '') + '</table>' +
+      (o.payment_flow === 'ccp_transfer' ? '<div class="admin-transfer-box">' +
+        '<h4>Virement CCP / BaridiMob</h4>' +
+        '<p>Statut : <strong>' + (o.status === 'paid' || o.status === 'refunded' ? 'vérifié / payé' : o.status === 'cancelled' ? 'annulé' : o.transfer_reported_at ? 'reçu envoyé — à vérifier' : 'en attente du reçu') + '</strong></p>' +
+        (o.transfer_reported_at ? '<p>Reçu déclaré le ' + fmtDate(o.transfer_reported_at) + '.</p>' : '<p>Aucun reçu envoyé par le client.</p>') +
+        (o.transfer_verified_at ? '<p>Vérifié le ' + fmtDate(o.transfer_verified_at) + (o.transfer_verified_by ? ' par ' + esc(o.transfer_verified_by) : '') + '.</p>' : '') +
+        (o.transfer_note ? '<p>Note : ' + esc(o.transfer_note) + '</p>' : '') +
+        (o.status === 'pending' ? '<div class="admin-transfer-actions">' +
+          '<button class="btn btn-primary btn-small" data-act="verifyTransfer"' + (o.transfer_reported_at ? '' : ' disabled') + '>Vérifier le virement (marquer payée)</button>' +
+          '<button class="btn btn-secondary btn-small" data-act="viewReceipt">Voir le reçu</button></div>' +
+          '<p class="admin-muted">La vérification réserve le stock et passe la commande en payée. Sans reçu, le bouton reste désactivé.</p>' : '') +
+        '<div id="adminReceiptBox" role="status"></div></div>' : '') +
       (canReturn ? returnFormHtml() : '') +
       (o.status === 'paid' ? '<div class="order-actions">' +
         '<button class="btn btn-secondary btn-small" data-act="markShipped">Marquer expédiée</button>' +
@@ -1396,6 +1414,39 @@
             })
             .catch(function (e) { if(activeRefund())toast(e.message, 'err'); })
             .finally(function(){if(activeRefund()&&btn.isConnected)btn.disabled=false;});
+          return;
+        }
+        if (act === 'verifyTransfer') {
+          if (!confirm('Vérifier le virement de ' + o.order_number + ' ?\nLa commande sera marquée payée et le stock réservé.')) return;
+          if (btn.disabled) return;
+          var verifyOwner = token();
+          btn.disabled = true;
+          function activeVerify() { return verifyOwner === token() && document.getElementById('orderModal').classList.contains('open') && document.getElementById('orderModalBody').getAttribute('data-order-id') === o.id; }
+          call('verifyTransfer', { id: o.id })
+            .then(function (res) {
+              if (!activeVerify()) return;
+              if (res && res.ok) return afterUpdate(o.id, res.stock_issue ? 'Virement vérifié — stock insuffisant, à contrôler' : 'Virement vérifié, commande payée');
+              toast('Vérification refusée : le reçu ou l’état de la commande ne correspond pas.', 'err');
+            })
+            .catch(function (e) { if (activeVerify()) toast(e.message === 'receipt_required' ? 'Le client n’a pas encore envoyé de reçu.' : e.message, 'err'); })
+            .finally(function () { if (activeVerify() && btn.isConnected) btn.disabled = false; });
+          return;
+        }
+        if (act === 'viewReceipt') {
+          var receiptBox = document.getElementById('adminReceiptBox');
+          if (receiptBox) receiptBox.textContent = 'Chargement du reçu…';
+          call('getTransferReceipt', { id: o.id })
+            .then(function (res) {
+              if (!receiptBox || !receiptBox.isConnected) return;
+              var file = res && res.receipt;
+              if (!file || !file.data_url) { receiptBox.textContent = 'Aucun reçu.'; return; }
+              if (file.mime_type === 'application/pdf') {
+                receiptBox.innerHTML = '<p>Reçu PDF — ' + esc(file.file_name || '') + '</p><a class="btn btn-secondary btn-small" target="_blank" rel="noopener" href="' + esc(file.data_url) + '">Ouvrir le PDF</a>';
+              } else {
+                receiptBox.innerHTML = '<p>Reçu — ' + esc(file.file_name || '') + '</p><img class="admin-receipt-preview" alt="Reçu de virement" src="' + esc(file.data_url) + '">';
+              }
+            })
+            .catch(function (e) { if (receiptBox) receiptBox.textContent = e.message; });
           return;
         }
         if (act === 'deleteOrder') {
@@ -2274,9 +2325,20 @@
       document.getElementById('productPriceLabel').textContent = 'Prix (' + ADMIN_CURRENCY_SYMBOL + ') *';
       document.getElementById('productCompareLabel').textContent = 'Ancien prix (' + ADMIN_CURRENCY_SYMBOL + ', promotion)';
       renderProducts();
-      if (cur.code === 'usd' || cur.code === 'eur') {
+      if (cur.code === 'usd' || cur.code === 'eur' || cur.code === 'dzd') {
         document.getElementById('setCurrency').value = cur.code;
       }
+      var transfer = res.transfer || {};
+      document.getElementById('setTransferEnabled').checked = transfer.enabled === true;
+      setVal('setTransferBank', transfer.bank || '');
+      setVal('setTransferHolder', transfer.holder || '');
+      setVal('setTransferCcp', transfer.ccp || '');
+      setVal('setTransferRip', transfer.rip || '');
+      setVal('setTransferWhatsapp', transfer.whatsapp || '');
+      var transferStatus = document.getElementById('setTransferStatus');
+      if (transferStatus) transferStatus.textContent = transfer.enabled && transfer.holder && (transfer.ccp || transfer.rip)
+        ? 'Actif : CCP / BaridiMob proposé au checkout en devise DZD.'
+        : 'Inactif : renseignez le titulaire et le CCP ou le RIP, puis cochez l’option.';
     }).catch(function (e) { toast(e.message, 'err'); });
   }
 
@@ -2293,9 +2355,23 @@
           show_tax: document.getElementById('setShowTax').checked,
           pickup_enabled: document.getElementById('setPickupEnabled').checked
         },
-        currency: { code: document.getElementById('setCurrency').value }
+        currency: { code: document.getElementById('setCurrency').value },
+        transfer: {
+          enabled: document.getElementById('setTransferEnabled').checked,
+          bank: getVal('setTransferBank'),
+          holder: getVal('setTransferHolder'),
+          ccp: getVal('setTransferCcp'),
+          rip: getVal('setTransferRip'),
+          whatsapp: getVal('setTransferWhatsapp')
+        }
       }).then(function (res) {
         if (res && res.currency) ADMIN_CURRENCY_SYMBOL = res.currency.symbol || ADMIN_CURRENCY_SYMBOL;
+        if (res && res.transfer) {
+          var status = document.getElementById('setTransferStatus');
+          if (status) status.textContent = res.transfer.enabled && res.transfer.holder && (res.transfer.ccp || res.transfer.rip)
+            ? 'Actif : CCP / BaridiMob proposé au checkout en devise DZD.'
+            : 'Inactif : renseignez le titulaire et le CCP ou le RIP, puis cochez l’option.';
+        }
         toast('Paramètres enregistrés', 'ok');
       })
         .catch(function (e) { toast(e.message, 'err'); });

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="Paiement de votre commande par virement CCP / BaridiMob — Hanna &amp; Nour.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Paiement par virement | Hanna &amp; Nour</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/transfer.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="header-top"><p data-i18n="announce">Free shipping on orders over $75</p></div>
+    <div class="header-main">
+      <div class="container">
+        <div class="header-inner">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+          <a href="index.html" class="logo">Hanna<span class="logo-accent">&amp;</span>Nour</a>
+          <nav class="nav-desktop">
+            <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
+            <a href="shop.html" class="nav-link" data-i18n="navShop">Shop</a>
+            <a href="collections.html" class="nav-link" data-i18n="navCollections">Collections</a>
+            <a href="about.html" class="nav-link" data-i18n="navStory">Our Story</a>
+            <a href="blog.html" class="nav-link" data-i18n="navBlog">Blog</a>
+          </nav>
+          <div class="header-actions">
+            <select class="lang-switcher" name="lang" aria-label="Language">
+              <option value="en">EN</option>
+              <option value="fr">FR</option>
+              <option value="ar">AR</option>
+            </select>
+            <button class="header-action-btn theme-toggle" id="themeToggle" aria-label="Passer en mode sombre" title="Passer en mode sombre"></button>
+            <a href="account.html" class="header-action-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></a>
+            <a href="cart.html" class="header-action-btn"><span class="sr-only">Cart</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="cart-count">0</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-mobile" id="navMobile">
+      <div class="nav-mobile-header">
+        <a href="index.html" class="logo">Hanna<span class="logo-accent">&amp;</span>Nour</a>
+        <button class="nav-mobile-close" id="navClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="nav-mobile-links">
+        <a href="index.html" class="nav-mobile-link" data-i18n="navHome">Home</a>
+        <a href="shop.html" class="nav-mobile-link" data-i18n="navShop">Shop</a>
+        <a href="collections.html" class="nav-mobile-link" data-i18n="navCollections">Collections</a>
+        <a href="about.html" class="nav-mobile-link" data-i18n="navStory">Our Story</a>
+        <a href="blog.html" class="nav-mobile-link" data-i18n="navBlog">Blog</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="transfer-page">
+      <div class="container">
+        <div class="transfer-hero">
+          <h1 data-i18n="transferTitle">Paiement par virement</h1>
+          <p id="transferIntro" data-i18n="transferIntro">Votre commande est enregistrée. Effectuez le virement du montant exact, puis envoyez votre reçu.</p>
+          <div id="transferStatus" class="transfer-status" role="status" hidden></div>
+          <p><a class="transfer-link" href="shop.html" data-i18n="transferBackShop">Retour à la boutique</a></p>
+        </div>
+
+        <div id="transferLoading" class="transfer-card" role="status" style="max-width: 520px; margin: 0 auto; text-align: center;">
+          <span class="live-amount" aria-hidden="true"></span>
+        </div>
+
+        <div id="transferRoot" class="transfer-grid" hidden>
+          <div>
+            <div class="transfer-card" id="transferStepsCard">
+              <h2 data-i18n="transferStepsTitle">Étapes du virement</h2>
+              <ol class="transfer-steps-lg" id="transferSteps"></ol>
+            </div>
+            <div class="transfer-card" id="transferReceiptCard">
+              <h2 data-i18n="transferReceiptTitle">J’ai envoyé le paiement</h2>
+              <p class="transfer-note" data-i18n="transferReceiptText">Joignez le reçu du virement. Il reste privé et n’est vu que par notre équipe.</p>
+              <div class="transfer-upload">
+                <label class="transfer-file" for="transferReceipt" id="transferReceiptLabel">
+                  <span data-i18n="transferChooseFile">Choisir un reçu</span>
+                  <input type="file" id="transferReceipt" accept="image/png,image/jpeg,image/webp,application/pdf" hidden>
+                </label>
+                <div class="transfer-progress" id="transferProgress" hidden><span></span></div>
+                <p class="transfer-note" data-i18n="transferFileTypes">Image (PNG, JPG, WebP) ou PDF — 3 Mo max.</p>
+                <p class="transfer-note" id="transferReceiptNote" role="status"></p>
+                <div class="transfer-actions">
+                  <button type="button" class="btn btn-primary" id="transferSend" disabled data-i18n="transferSendProof">Envoyer le reçu</button>
+                  <button type="button" class="btn btn-secondary" id="transferCancel" data-i18n="transferCancel">Annuler la commande</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="transfer-card" id="transferAmountCard">
+              <p class="transfer-amount-label" data-i18n="transferAmount">Montant exact à virer</p>
+              <p class="transfer-amount" id="transferAmount">—</p>
+              <div class="transfer-account" id="transferAccount"></div>
+            </div>
+            <div class="transfer-card" id="transferItemsCard">
+              <h2 data-i18n="transferItemsTitle">Votre commande</h2>
+              <div id="transferItems"></div>
+              <div class="cart-summary-row total" style="margin-top: var(--spacing-md);"><span data-i18n="transferTotal">Total</span><span id="transferTotal">—</span></div>
+              <p class="transfer-note" id="transferDelivery" style="margin-top: var(--spacing-sm);"></p>
+            </div>
+            <div class="transfer-card" id="transferTimelineCard">
+              <h2 data-i18n="transferTimelineTitle">Suivi</h2>
+              <ol class="order-timeline" id="transferTimeline"></ol>
+              <p class="transfer-note" id="transferHelp" role="status"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="transfer-card" id="transferError" hidden style="max-width: 520px; margin: 0 auto; text-align: center;">
+          <p id="transferErrorText" role="alert" data-i18n="transferNotFound">Commande introuvable ou lien expiré.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer model-footer">
+    <div class="footer-wrap">
+      <div class="container" style="padding: var(--spacing-xl) 0; text-align: center;">
+        <a href="index.html" class="footer-logo">Hanna<span class="logo-accent">&amp;</span>Nour</a>
+        <p class="footer-description" data-i18n="footerTagline">Des vêtements et accessoires qui allient confort, élégance et simplicité.</p>
+        <p><a href="contact.html" class="footer-link" data-i18n="linkContact">Nous contacter</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/mobile-ui.js"></script>
+  <script src="js/theme-toggle.js"></script>
+  <script src="js/transfer.js"></script>
+</body>
+</html>

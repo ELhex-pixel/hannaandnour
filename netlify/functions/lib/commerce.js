@@ -13,14 +13,14 @@ async function settings(sb, rows) {
   }
   const shipping = (data || []).find(row => row.key === 'shipping')?.value || {};
   const currency = (data || []).find(row => row.key === 'currency')?.value || {};
-  const code = ['eur', 'usd'].includes(currency.code) ? currency.code : process.env.STRIPE_PRICE_CURRENCY === 'eur' ? 'eur' : 'usd';
+  const code = ['eur', 'usd', 'dzd'].includes(currency.code) ? currency.code : process.env.STRIPE_PRICE_CURRENCY === 'eur' ? 'eur' : 'usd';
   const shippingBase = Object.assign({}, rules.defaults, {
     standard_cents: intEnv('SHIPPING_STANDARD_CENTS', 699), express_cents: intEnv('SHIPPING_EXPRESS_CENTS', 1200),
     nextday_cents: intEnv('SHIPPING_NEXTDAY_CENTS', 2500), free_threshold_cents: intEnv('FREE_SHIPPING_THRESHOLD_CENTS', 7500), tax_rate: floatEnv('TAX_RATE', 0.07)
   }, shipping);
   return {
     shipping: { ...shippingBase, shipping_rules: shippingRules.resolve((data || []).find(row => row.key === 'shipping_rules')?.value, shippingBase) },
-    currency: { code, symbol: code === 'eur' ? '€' : '$' },
+    currency: { code, symbol: code === 'eur' ? '€' : code === 'dzd' ? 'DA' : '$' },
     cart_offer: rules.cartOffer((data || []).find(row => row.key === 'cart_offer')?.value),
     return_policy: returnPolicy((data || []).find(row => row.key === 'return_policy')?.value, shipping)
   };

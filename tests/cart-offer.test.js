@@ -179,6 +179,7 @@ test('le paiement en cours n’est pas doublé ni remplacé par un rafraîchisse
   const context = { state, window: { location: {} }, document: { getElementById: () => button, addEventListener(type, handler) { listeners[type] = handler; } },
     HN: { lang: () => 'ar', api: name => '/api/' + name, cart: { list: () => items }, request: () => { quotes.push(true); return Promise.resolve(quote); } },
     tr: key => key, getPromo: () => '', val: id => ({ contactEmail: 'client@example.test', fullName: 'Test', address1: 'Rue test', city: 'Paris', postalCode: '75000', country: 'FR' })[id] || '',
+    dzMode: () => false, termsAccepted: () => true, paymentChosen: () => true, algeriaComplete: () => true,
     fetch: (url, options) => { calls.push(JSON.parse(options.body)); return new Promise(resolve => { release = data => resolve({ status: 409, json: async () => data }); }); },
     acceptQuote: data => { confirmations.push(data); state.quote = data; button.disabled = false; }, totals: () => state.quote.totals, formatMoney: cents => String(cents), showPendingQuote() {} };
   const source = fs.readFileSync('public/js/checkout.js', 'utf8');

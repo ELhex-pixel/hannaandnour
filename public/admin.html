@@ -8,6 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/transfer.css">
 <script src="js/theme.js"></script>
 <style>
   html, body { margin: 0; padding: 0; background: #F8F3EC; color: #221F1C; }
@@ -886,7 +887,7 @@
       </div>
       <div class="card">
         <h3>Frais de livraison &amp; taxes</h3>
-        <p class="admin-muted">Les tarifs et la gratuité se règlent dans « Livraison par pays » ci-dessous. La livraison standard reste payante ; seuls les relais/lockers cochés peuvent être offerts au seuil enregistré.</p>
+        <p class="admin-muted">Les tarifs et la gratuité se règlent dans « Livraison par pays » ci-dessous. La livraison standard reste payante, sauf le standard Algérie qui peut être offert ; seuls les relais/lockers cochés peuvent être offerts au seuil enregistré.</p>
         <div class="form-grid">
           <div class="field" hidden><label>Ancien tarif standard</label><input type="number" step="0.01" min="0" id="setStd"></div>
           <div class="field" hidden><label>Ancien tarif express</label><input type="number" step="0.01" min="0" id="setExpr"></div>
@@ -900,8 +901,9 @@
             <select id="setCurrency" style="width:100%;">
               <option value="usd">USD ($)</option>
               <option value="eur">EUR (&euro;)</option>
+              <option value="dzd">DZD (DA &mdash; Alg&eacute;rie)</option>
             </select>
-            <div style="font-size:12px;color:#8a7d66;margin-top:4px;">Appliqu&eacute;e &agrave; tous les prix (boutique + paiement Stripe).</div>
+            <div style="font-size:12px;color:#8a7d66;margin-top:4px;">Appliqu&eacute;e &agrave; tous les prix (boutique + paiement Stripe). En DZD, Stripe est d&eacute;sactiv&eacute; : seul le virement CCP / BaridiMob est propos&eacute;.</div>
           </div>
         </div>
         <div style="margin-top:14px;">
@@ -911,11 +913,26 @@
         <div style="margin-top:14px;" hidden>
           <label class="check"><input type="checkbox" id="setPickupEnabled"> Activer l&rsquo;option &laquo; Retrait / point relais &raquo; au checkout</label>
         </div>
-        <div style="margin-top:16px;"><button class="btn btn-primary" id="saveSettingsBtn">Enregistrer la taxe et la devise</button></div>
+        <div style="margin-top:16px;"><button class="btn btn-primary" id="saveSettingsBtn">Enregistrer les réglages (taxe, devise, virement)</button></div>
+      </div>
+      <div class="card" id="transferSettingsCard">
+        <h3>Virement CCP / BaridiMob</h3>
+        <p>Compte Alg&eacute;rie Poste affich&eacute; au checkout et sur la page de paiement. La commande reste en attente jusqu&rsquo;&agrave; votre v&eacute;rification du virement ; le stock n&rsquo;est r&eacute;serv&eacute; qu&rsquo;au moment de cette validation.</p>
+        <div class="form-grid">
+          <div class="field" style="grid-column:1/-1;">
+            <label class="check" for="setTransferEnabled"><input type="checkbox" id="setTransferEnabled"> Proposer le virement CCP / BaridiMob (devise DZD)</label>
+          </div>
+          <div class="field"><label for="setTransferBank">Banque</label><input type="text" id="setTransferBank" maxlength="120" placeholder="Alg&eacute;rie Poste"></div>
+          <div class="field"><label for="setTransferHolder">Titulaire du compte *</label><input type="text" id="setTransferHolder" maxlength="120" placeholder="Pr&eacute;nom Nom"></div>
+          <div class="field"><label for="setTransferCcp">Num&eacute;ro CCP</label><input type="text" id="setTransferCcp" maxlength="40" inputmode="numeric" placeholder="0000000000 cl&eacute; 00"></div>
+          <div class="field"><label for="setTransferRip">RIP / BaridiMob</label><input type="text" id="setTransferRip" maxlength="40" inputmode="numeric" placeholder="00799999000000000000"></div>
+          <div class="field"><label for="setTransferWhatsapp">WhatsApp re&ccedil;u (facultatif)</label><input type="text" id="setTransferWhatsapp" maxlength="40" placeholder="+213..."></div>
+        </div>
+        <p class="admin-muted" id="setTransferStatus" role="status"></p>
       </div>
       <div class="card" id="shippingRulesCard">
         <h3>Livraison par pays</h3>
-        <p>Choisissez les pays et les modes proposés, puis leurs tarifs dans la devise de la boutique. Le standard, l’express et le J+1 restent payants. Les relais et lockers Mondial Relay partagent le même tarif et peuvent être gratuits au seuil choisi, calculé avant les réductions.</p>
+        <p>Choisissez les pays et les modes proposés, puis leurs tarifs dans la devise de la boutique. Le standard, l’express et le J+1 restent payants, sauf le standard Algérie qui peut être offert (0). Les relais et lockers Mondial Relay partagent le même tarif et peuvent être gratuits au seuil choisi, calculé avant les réductions.</p>
         <p class="admin-muted">Les nouveaux pays sont préparés mais désactivés jusqu’à votre choix. Aucun montant du CSV transporteur n’est importé. L’Algérie propose uniquement les modes à domicile. L’express et le J+1 sont à activer selon vos services de transport réellement disponibles.</p>
         <button type="button" class="btn btn-secondary" id="refreshShippingRules">Charger / actualiser les réglages</button>
         <form id="shippingRulesForm">

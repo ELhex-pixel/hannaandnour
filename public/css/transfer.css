@@ -1,0 +1,306 @@
+/* Virement CCP / BaridiMob — checkout, page de paiement et suivi de commande */
+
+.checkout-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0 var(--spacing-md);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-gray);
+  cursor: pointer;
+}
+.checkout-terms input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-emerald);
+  flex: 0 0 auto;
+}
+.checkout-terms a { color: var(--color-emerald-dark); text-decoration: underline; }
+
+/* Aucun mode de paiement disponible (ex. virement non configuré) */
+.checkout-payment-note {
+  margin: var(--spacing-md) 0 0;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-burgundy);
+  border-radius: var(--radius-sm);
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* Panneau virement dans le checkout */
+.transfer-panel {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--color-cream);
+  border: 1px solid var(--color-sage-light);
+  border-radius: var(--radius-md);
+}
+.transfer-panel-title {
+  margin: 0 0 var(--spacing-md);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--color-charcoal);
+}
+.transfer-steps { list-style: none; margin: 0 0 var(--spacing-md); padding: 0; display: grid; gap: var(--spacing-sm); }
+.transfer-steps li { display: flex; gap: var(--spacing-sm); align-items: flex-start; font-size: 0.875rem; color: var(--color-gray); }
+.transfer-step-num {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-emerald);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.transfer-steps li p { margin: 0; }
+.transfer-pending {
+  margin: 0 0 var(--spacing-md);
+  font-size: 0.8125rem;
+  color: var(--color-emerald-dark);
+  font-weight: 600;
+}
+.transfer-policy { margin: var(--spacing-md) 0 0; font-size: 0.8125rem; color: var(--color-gray); }
+.transfer-account { display: grid; gap: var(--spacing-sm); }
+.transfer-account-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-white);
+  border: 1px dashed var(--color-sage-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+.transfer-account-row strong { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; direction: ltr; }
+
+/* Boutons copier */
+.copy-btn {
+  border: 1px solid var(--color-sage-light);
+  background: var(--color-white);
+  color: var(--color-emerald-dark);
+  border-radius: var(--radius-sm);
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--color-sage-light); }
+.copy-btn.copied { background: var(--color-emerald); border-color: var(--color-emerald); color: var(--color-white); }
+
+/* Page de paiement */
+.transfer-page { padding: var(--spacing-xl) 0 var(--spacing-3xl); }
+.transfer-hero { max-width: 760px; margin: 0 auto var(--spacing-xl); text-align: center; }
+.transfer-hero h1 { font-family: var(--font-display); margin: 0 0 var(--spacing-xs); }
+.transfer-hero p { margin: 0; color: var(--color-gray); }
+.transfer-ref { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--color-charcoal); }
+.transfer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--color-sage-light);
+  color: var(--color-charcoal);
+}
+.transfer-status.is-pending { background: #FBEEDB; color: #8A5A12; }
+.transfer-status.is-reported { background: #E4EDFB; color: #1E4C8A; }
+.transfer-status.is-paid { background: #E2F1E4; color: #1F6B34; }
+.transfer-status.is-cancelled { background: #F4E3E1; color: #8A2B22; }
+
+.transfer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--spacing-xl); max-width: 1040px; margin: 0 auto; align-items: start; }
+.transfer-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-sage-light);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+.transfer-card + .transfer-card { margin-top: var(--spacing-lg); }
+.transfer-card h2 { font-family: var(--font-display); font-size: 1.125rem; margin: 0 0 var(--spacing-md); }
+.transfer-amount { font-size: 2rem; font-weight: 700; letter-spacing: 0.02em; color: var(--color-charcoal); margin: 0 0 var(--spacing-xs); }
+.transfer-amount-label { margin: 0; font-size: 0.8125rem; color: var(--color-gray); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.transfer-method-list { display: grid; gap: var(--spacing-sm); }
+.transfer-method-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-cream);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+.transfer-method-row span { color: var(--color-gray); }
+.transfer-method-row strong { direction: ltr; font-variant-numeric: tabular-nums; }
+
+.transfer-steps-lg { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-md); }
+.transfer-steps-lg li { display: flex; gap: var(--spacing-md); font-size: 0.9375rem; color: var(--color-gray); }
+.transfer-steps-lg li::before {
+  counter-increment: step;
+  content: counter(step);
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-charcoal);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.transfer-steps-lg li strong { color: var(--color-charcoal); }
+
+.transfer-upload { display: grid; gap: var(--spacing-sm); }
+.transfer-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-cream);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+.transfer-progress { height: 4px; border-radius: 4px; background: var(--color-sage-light); overflow: hidden; }
+.transfer-progress span { display: block; height: 100%; width: 0; background: var(--color-emerald); transition: width 0.2s ease; }
+.transfer-note { margin: 0; font-size: 0.8125rem; color: var(--color-gray); }
+.transfer-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-top: var(--spacing-md); }
+.transfer-link { font-size: 0.875rem; color: var(--color-emerald-dark); text-decoration: underline; }
+
+.order-timeline { list-style: none; margin: var(--spacing-md) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: var(--spacing-sm); }
+.order-timeline li { position: relative; font-size: 0.75rem; color: var(--color-gray); text-align: center; padding-top: 26px; }
+.order-timeline li::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-sage-light);
+  background: var(--color-white);
+}
+.order-timeline li.is-done::before { background: var(--color-emerald); border-color: var(--color-emerald); }
+.order-timeline li.is-current { color: var(--color-charcoal); font-weight: 600; }
+.order-timeline li.is-current::before { background: var(--color-white); border-color: var(--color-emerald); box-shadow: 0 0 0 3px var(--color-sage-light); }
+.order-timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: calc(50% + 10px);
+  width: calc(100% - 20px);
+  height: 2px;
+  background: var(--color-sage-light);
+}
+.order-timeline li.is-done:not(:last-child)::after { background: var(--color-emerald); }
+
+.order-pay-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; background: #FBEEDB; color: #8A5A12; }
+.order-pay-badge.is-paid { background: #E2F1E4; color: #1F6B34; }
+
+.admin-transfer-box { margin-top: var(--spacing-md); padding: var(--spacing-md); border: 1px dashed var(--color-sage-light); border-radius: var(--radius-sm); background: var(--color-cream); font-size: 0.875rem; }
+.admin-transfer-box h4 { margin: 0 0 var(--spacing-sm); font-size: 0.9375rem; }
+.admin-transfer-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-top: var(--spacing-sm); }
+.admin-receipt-preview { max-width: 100%; max-height: 420px; border: 1px solid var(--color-sage-light); border-radius: var(--radius-sm); margin-top: var(--spacing-sm); }
+
+/* ---- Adaptations mobiles ---- */
+@media (max-width: 900px) {
+  .transfer-grid { grid-template-columns: 1fr; }
+  .transfer-hero h1 { font-size: 1.5rem; }
+}
+
+@media (max-width: 767.98px) {
+  .transfer-page { padding: var(--spacing-lg) 0 var(--spacing-2xl); }
+  .transfer-hero { margin-bottom: var(--spacing-lg); padding-inline: 2px; }
+  .transfer-hero h1 { font-size: clamp(1.45rem, 6.5vw, 1.8rem); }
+  .transfer-hero p { font-size: 0.9375rem; }
+  .transfer-hero .transfer-link { display: inline-block; padding: 10px 0; }
+  .transfer-status { margin-top: var(--spacing-sm); }
+  .transfer-card { padding: var(--spacing-md); border-radius: 16px; }
+  .transfer-card h2 { font-size: 1.05rem; }
+  .transfer-amount { font-size: clamp(1.65rem, 8vw, 2rem); }
+
+  /* Une seule colonne : le montant et le compte passent avant l'envoi du reçu. */
+  .transfer-grid { display: flex; flex-direction: column; gap: var(--spacing-md); }
+  .transfer-grid > div { display: contents; }
+  .transfer-grid .transfer-card { margin-top: 0; }
+  #transferAmountCard { order: 1; }
+  #transferStepsCard { order: 2; }
+  #transferReceiptCard { order: 3; }
+  #transferItemsCard { order: 4; }
+  #transferTimelineCard { order: 5; }
+
+  .transfer-account-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    font-size: 0.8125rem;
+  }
+  .transfer-account-row strong { overflow-wrap: anywhere; }
+
+  .transfer-method-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px var(--spacing-sm);
+    align-items: center;
+  }
+  .transfer-method-row > span {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .transfer-method-row > strong { min-width: 0; overflow-wrap: anywhere; }
+  .copy-btn { min-height: 40px; padding-inline: 14px; font-size: 0.8125rem; }
+
+  .transfer-steps-lg li { gap: var(--spacing-sm); font-size: 0.875rem; }
+  .transfer-steps-lg li::before { flex-basis: 24px; width: 24px; height: 24px; }
+
+  .transfer-file { min-height: 52px; }
+  .transfer-actions { flex-direction: column; }
+  .transfer-actions .btn { width: 100%; min-height: 48px; }
+
+  /* Panneau virement du checkout */
+  .transfer-panel { padding: var(--spacing-md); border-radius: 16px; }
+  .transfer-steps li { font-size: 0.8125rem; }
+  .checkout-terms { font-size: 0.8125rem; }
+  .checkout-payment-note { font-size: 0.8125rem; }
+
+  /* Suivi vertical : plus lisible que 6 colonnes sur téléphone. */
+  .order-timeline { grid-template-columns: 1fr; gap: 0; }
+  .order-timeline li {
+    text-align: start;
+    padding: 0 0 var(--spacing-md);
+    padding-inline-start: 28px;
+    min-height: 24px;
+  }
+  .order-timeline li:last-child { padding-bottom: 0; }
+  .order-timeline li::before { top: 2px; left: auto; inset-inline-start: 4px; transform: none; }
+  .order-timeline li:not(:last-child)::after {
+    top: 18px;
+    left: auto;
+    inset-inline-start: 11px;
+    width: 2px;
+    height: calc(100% - 20px);
+  }
+}
+
+@media (max-width: 480px) {
+  .transfer-card { padding: 14px; }
+  .transfer-method-row { grid-template-columns: minmax(0, 1fr); }
+  .transfer-method-row > strong,
+  .transfer-method-row .copy-btn { justify-self: start; }
+}

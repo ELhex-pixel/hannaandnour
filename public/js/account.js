@@ -26,6 +26,28 @@
     return key ? tr(key) : '';
   }
 
+  function transferTimeline(o) {
+    var keys = ['transferTimelineOrdered', 'transferTimelineVerify', 'transferTimelinePurchase', 'transferTimelineTransit', 'transferTimelineAlgeria', 'transferTimelineDelivered'];
+    var position = 0;
+    if (o.status === 'paid' || o.status === 'refunded') position = o.shipping_status === 'delivered' ? 6 : o.shipping_status === 'shipped' ? 4 : 2;
+    else if (o.status === 'pending') position = 1;
+    return '<ol class="order-timeline">' + keys.map(function (key, i) {
+      var cls = o.status === 'cancelled' ? (i === 0 ? 'is-done' : '') : i < position ? 'is-done' : i === position ? 'is-current' : '';
+      return '<li class="' + cls + '">' + tr(key) + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  function transferBlock(o) {
+    if (o.payment_flow !== 'ccp_transfer') return '';
+    var badge = o.status === 'pending'
+      ? '<span class="order-pay-badge' + (o.transfer_reported_at ? '' : '') + '">' + tr(o.transfer_reported_at ? 'orderPayReported' : 'orderPayPending') + '</span>'
+      : o.status === 'paid' || o.status === 'refunded' ? '<span class="order-pay-badge is-paid">' + tr('orderPaid') + '</span>' : '';
+    var link = o.status === 'pending'
+      ? '<p style="margin: 8px 0 0;"><a class="transfer-link" href="transfer.html?order=' + encodeURIComponent(o.order_number || '') + '">' + tr('orderViewTransfer') + '</a></p>'
+      : '';
+    return '<div style="margin-top: var(--spacing-md);">' + badge + link + transferTimeline(o) + '</div>';
+  }
+
   function renderOrders(orders) {
     var box = document.getElementById('accountOrders');
     if (!box) return;
@@ -62,7 +84,7 @@
         (showShipping && o.shipping_status && shippingText(o.shipping_status) ? '<span class="order-status" style="display:block; margin-top:6px;">' + shippingText(o.shipping_status) + '</span>' : '') +
         '    </div>' +
         '  </div>' +
-        (['pending','abandoned'].indexOf(o.status) >= 0 ? '<p class="account-feedback">' + esc(tr(o.payment_flow === 'authorize_capture' && o.payment_intent_id ? 'orderPaymentConfirming' : 'orderReservationHelp')) + '</p>' : '') +
+        (['pending','abandoned'].indexOf(o.status) >= 0 ? '<p class="account-feedback">' + esc(tr(o.payment_flow === 'ccp_transfer' ? 'transferPendingHelp' : o.payment_flow === 'authorize_capture' && o.payment_intent_id ? 'orderPaymentConfirming' : 'orderReservationHelp')) + '</p>' : '') +
         (showShipping && o.tracking_number ? '<p style="margin: 8px 0 0; font-size: 0.875rem; color: var(--color-gray);">' + tr('trackingN', { n: esc(o.tracking_number) }) + '</p>' : '') +
         (o.delivery_type === 'pickup' && o.pickup_point ? '<p style="margin: 6px 0 0; font-size: 0.875rem; color: var(--color-gray);">' + tr('pickupPoint') + ' : ' + esc(o.pickup_point) + '</p>' : '') +
         '  <div class="order-items">' + itemsHtml +
@@ -74,6 +96,7 @@
         '      <span class="order-item-price">' + orderMoney(o.total_cents, o.currency) + '</span>' +
         '    </div>' +
         '  </div>' +
+        transferBlock(o) +
         '</div>';
     });
     box.innerHTML = html;
@@ -89,7 +112,14 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function orderMoney(cents, currency) { return (currency === 'eur' ? '€' : '$') + (cents / 100).toFixed(2); }
+  function orderMoney(cents, currency) {
+    var v = (parseInt(cents, 10) || 0) / 100;
+    if (currency === 'dzd') {
+      var parts = v.toFixed(2).split('.');
+      return 'DA\u00A0' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + (parts[1] === '00' ? '' : ',' + parts[1]);
+    }
+    return (currency === 'eur' ? '\u20AC' : '$') + v.toFixed(2);
+  }
 
   function loadAccountOrders() {
     if (!window.HN_AUTH) return;

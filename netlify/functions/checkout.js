@@ -23,7 +23,6 @@ exports.handler = async function (event) {
     const value = await quote(sb, body);
     if (body.action === 'quote') return json(200, publicQuote(value));
     if (['eur', 'usd'].includes(value.currency.code) && value.totals.total > 0 && value.totals.total < 50) return json(400, { error: 'checkout_minimum', minimum_cents: 50 });
-    if (!process.env.STRIPE_SECRET_KEY) return json(503, { error: 'Stripe is not configured' });
     if (body.expected_total_cents !== value.totals.total || body.expected_currency !== value.currency.code || body.expected_policy_version !== value.return_policy.version) {
       return json(409, { error: 'quote_changed', ...publicQuote(value) });
     }
@@ -60,6 +59,16 @@ exports.handler = async function (event) {
       if (!usage.data) return json(409, { error: 'promo_customer_limit' });
     }
     let pickupPoint = null;
+    if (body.payment_method === 'ccp') {
+      const transfer = require('./lib/transfer');
+      const settings = await transfer.readSettings(sb).catch(() => null);
+      if (!settings || !transfer.usable(settings)) return json(400, { error: 'transfer_unavailable' });
+      if (value.currency.code !== 'dzd') return json(400, { error: 'transfer_currency' });
+      if (value.method === 'pickup') return json(400, { error: 'transfer_unavailable' });
+      const result = await transfer.createTransferOrder(sb, { fields: { ...fields, lang }, value, userId });
+      return json(200, { ...result, transfer: transfer.clean(settings) });
+    }
+    if (value.currency.code === 'dzd') return json(400, { error: 'payment_method_required' });
     if (value.method === 'pickup') {
       if (!require('../../public/js/pickup-points').selection(body.pickup) || !fields.phone) return json(400, { error: 'pickup_invalid', code: 'pickup_invalid' });
       let checked;
@@ -72,9 +81,13 @@ exports.handler = async function (event) {
       fields.address1 = [address.house_number, address.street].filter(Boolean).join(' ');
       fields.address2 = ''; fields.city = address.city; fields.state = ''; fields.postal_code = address.postal_code; fields.country = address.country_code;
     } else fields.pickup_point = null;
+    if (!process.env.STRIPE_SECRET_KEY) return json(503, { error: 'Stripe is not configured' });
     stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
     orderId = randomUUID();
-    const orderNumber = 'HN-' + randomBytes(8).toString('hex').toUpperCase();
+    const nameParts = String(fields.customer_name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().match(/[A-Z]+/g) || [];
+    const orderNumber = nameParts.length
+      ? 'HN-' + nameParts[0][0] + (nameParts[1] ? nameParts[1][0] : (nameParts[0][1] || 'X')) + randomBytes(2).toString('hex').toUpperCase()
+      : 'HN-' + randomBytes(4).toString('hex').toUpperCase();
     const t = value.totals;
     const allocation = discountedLines(value.items, t.discount);
     const restoreToken = randomBytes(24).toString('hex');

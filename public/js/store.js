@@ -120,6 +120,11 @@
 
   function money(cents) {
     var v = (parseInt(cents, 10) || 0) / 100;
+    if (CURRENCY_CODE === 'dzd') {
+      var parts = v.toFixed(2).split('.');
+      var whole = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      return CURRENCY_SYMBOL + ' ' + whole + (parts[1] === '00' ? '' : ',' + parts[1]);
+    }
     return CURRENCY_SYMBOL + v.toFixed(2);
   }
 

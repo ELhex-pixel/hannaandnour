@@ -18,7 +18,10 @@
       var entry = { enabled: row.enabled };
       methods.forEach(function (method) {
         var option = row[method];
-        if (!option || typeof option.enabled !== 'boolean' || (option.fee_cents !== null && !amount(option.fee_cents)) || (option.enabled && !(option.fee_cents > 0))) throw new Error('Invalid shipping fee');
+        // Livraison Algérie : le tarif standard peut être offert (0 DA), les
+        // autres pays et modes gardent un tarif strictement positif.
+        var freeAllowed = code === 'DZ' && method === 'standard' && option && option.fee_cents === 0;
+        if (!option || typeof option.enabled !== 'boolean' || (option.fee_cents !== null && !amount(option.fee_cents)) || (option.enabled && !(option.fee_cents > 0) && !freeAllowed)) throw new Error('Invalid shipping fee');
         if (method === 'pickup' && code === 'DZ' && option.enabled) throw new Error('Pickup unavailable');
         entry[method] = { enabled: option.enabled, fee_cents: option.fee_cents };
         if (method === 'pickup') {
@@ -52,7 +55,9 @@
   function enabled(rules, code, method) {
     code = country(code);
     var row = rules && rules.countries && rules.countries[code];
-    return !!(row && row.enabled && methods.indexOf(method) >= 0 && row[method] && row[method].enabled && amount(row[method].fee_cents) && row[method].fee_cents > 0 && (method !== 'pickup' || pickupCountries.indexOf(code) >= 0));
+    var fee = row && row[method] && row[method].fee_cents;
+    var freeOk = code === 'DZ' && method === 'standard' && fee === 0;
+    return !!(row && row.enabled && methods.indexOf(method) >= 0 && row[method] && row[method].enabled && amount(fee) && (fee > 0 || freeOk) && (method !== 'pickup' || pickupCountries.indexOf(code) >= 0));
   }
   function price(rules, code, method, subtotal) {
     if (!Number.isSafeInteger(subtotal) || subtotal < 0 || !enabled(rules, code, method)) throw new Error('Shipping unavailable');

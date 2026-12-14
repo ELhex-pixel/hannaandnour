@@ -6,7 +6,8 @@
  * the client's account (see /api/auth "orders") and exposing them by email on
  * an unauthenticated endpoint would leak PII (addresses, totals) to anyone.
  */
-const { json, getSupabase, isConfigured, rateLimit, CORS_HEADERS } = require('./shared');
+const { json, getSupabase, isConfigured, rateLimit, getBearer, requireUser, CORS_HEADERS } = require('./shared');
+const transfer = require('./lib/transfer');
 
 exports.handler = async function (event) {
   if (event.httpMethod === 'OPTIONS') {
@@ -60,6 +61,40 @@ exports.handler = async function (event) {
         variant_id: it.variant_id || null
       }));
       return json(200, { items });
+    }
+
+    // Commande par virement CCP / BaridiMob : accessible avec le jeton remis au
+    // moment de la commande, ou avec la session du client propriétaire.
+    if (q.manual) {
+      const number = String(q.manual).trim().toUpperCase().slice(0, 40);
+      if (!/^HN-[A-Z0-9-]{4,40}$/.test(number)) return json(404, { error: 'invalid_order' });
+      const token = String(q.token || '').trim();
+      let ownerId = null;
+      if (getBearer(event)) {
+        const auth = await requireUser(sb, getBearer(event));
+        if (!auth.ok) return json(401, { error: 'Not authenticated' });
+        ownerId = auth.user.id;
+      } else if (!/^[a-f0-9]{48}$/.test(token)) {
+        return json(404, { error: 'invalid_order' });
+      }
+      let query = sb
+        .from('orders')
+        .select('id, order_number, status, shipping_status, payment_flow, total_cents, currency, created_at, paid_at, customer_name, city, state, country, transfer_reported_at, transfer_verified_at, transfer_note, cart_restore_token, order_items(product_name, product_slug, quantity, unit_price_cents, variant, image)')
+        .eq('order_number', number)
+        .eq('payment_flow', 'ccp_transfer');
+      query = ownerId ? query.eq('user_id', ownerId) : query.eq('cart_restore_token', token);
+      const { data: order, error } = await query.limit(1).maybeSingle();
+      if (error) throw error;
+      if (!order) return json(404, { error: 'invalid_order' });
+      return json(200, {
+        order: { ...transfer.publicOrder(order), token: ownerId ? order.cart_restore_token : undefined },
+        items: (order.order_items || []).map(it => ({
+          name: it.product_name, slug: it.product_slug, quantity: it.quantity,
+          price_cents: it.unit_price_cents, variant: it.variant || '', image: it.image || ''
+        })),
+        transfer: await transfer.readSettings(sb),
+        has_receipt: await transfer.receiptReported(sb, order.id)
+      });
     }
 
     return json(400, { error: 'Missing session_id or cart_token' });

@@ -36,6 +36,12 @@ const { json, getSupabase, isConfigured, readBody, CORS_HEADERS, sendEmail,
 
 const crypto = require('crypto');
 const Stripe = require('stripe');
+// Chargé seulement quand une action de virement le demande : les tests admin
+// (et les autres actions) ne doivent pas dépendre de ce module.
+let transferModule = null;
+function transferLib() {
+  return transferModule || (transferModule = require('./lib/transfer'));
+}
 
 const STRIPE = () => new Stripe(process.env.STRIPE_SECRET_KEY || '');
 
@@ -654,7 +660,10 @@ case 'getSettings': {
         const home = await getSetting(sb, 'home', null);
         const story = await getSetting(sb, 'story', null);
         const color_swatches = await loadColorSwatches(sb);
-        return json(200, { settings: { ...settings, returns_days: return_policy.days }, return_policy, catalog, currency, reviews, home, story, color_swatches });
+        let transferSettings;
+        try { transferSettings = await transferLib().readSettings(sb); }
+        catch (e) { transferSettings = { enabled: false, bank: '', holder: '', ccp: '', rip: '', whatsapp: '' }; }
+        return json(200, { settings: { ...settings, returns_days: return_policy.days }, return_policy, catalog, currency, reviews, home, story, color_swatches, transfer: transferSettings });
       }
 
       case 'saveSettings': {
@@ -686,8 +695,8 @@ case 'getSettings': {
         let currency;
         if (body.currency) {
           const code = String(body.currency.code || '').toLowerCase();
-          if (code === 'usd' || code === 'eur') {
-            currency = await saveSetting(sb, 'currency', { code, symbol: code === 'eur' ? '\u20AC' : '$' });
+          if (code === 'usd' || code === 'eur' || code === 'dzd') {
+            currency = await saveSetting(sb, 'currency', { code, symbol: code === 'eur' ? '\u20AC' : code === 'dzd' ? 'DA' : '$' });
           }
         }
 
@@ -705,7 +714,33 @@ case 'getSettings': {
         if (body.story && typeof body.story === 'object') {
           story = await saveSetting(sb, 'story', body.story);
         }
-        return json(200, { ok: true, settings: value, catalog, currency, reviews, home, story });
+
+        let transferSettings;
+        if (body.transfer && typeof body.transfer === 'object') {
+          transferSettings = await transferLib().saveSettings(sb, body.transfer);
+        }
+        return json(200, { ok: true, settings: value, catalog, currency, reviews, home, story, transfer: transferSettings });
+      }
+
+      case 'verifyTransfer': {
+        // Valide un virement CCP / BaridiMob : réserve le stock et passe la
+        // commande en payée, de façon atomique. Une commande non déclarée par
+        // le client (aucun reçu) est refusée par la RPC.
+        const id = String(body.id || '').trim();
+        if (!/^[a-f0-9-]{36}$/i.test(id)) return json(400, { error: 'Missing id' });
+        let result;
+        try { result = await transferLib().verifyTransfer(sb, id, body.admin || 'admin'); }
+        catch (err) { return json(409, { error: err.message === 'Transfer receipt required' ? 'receipt_required' : 'verify_failed' }); }
+        if (!result || !result.changed) return json(409, { error: 'order_not_verifiable' });
+        return json(200, { ok: true, stock_issue: !!result.stock_issue });
+      }
+
+      case 'getTransferReceipt': {
+        const id = String(body.id || (event.queryStringParameters && event.queryStringParameters.id) || '').trim();
+        if (!/^[a-f0-9-]{36}$/i.test(id)) return json(400, { error: 'Missing id' });
+        const file = await transferLib().receipt(sb, id);
+        if (!file) return json(404, { error: 'No receipt' });
+        return json(200, { receipt: file });
       }
 
 case 'deleteMessage': {

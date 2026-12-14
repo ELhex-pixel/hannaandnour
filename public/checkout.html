@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/mobile.css">
   <link rel="stylesheet" href="css/pickup.css">
+  <link rel="stylesheet" href="css/transfer.css">
   <script src="js/theme.js"></script>
   <meta property="og:image" content="https://hannanour.com/images/hero.jpg">
   <meta property="og:image:width" content="1200">
@@ -113,15 +114,15 @@
                 <label class="form-label" for="fullName" data-i18n="fullNameLabel">Full Name</label>
                 <input type="text" class="form-input" id="fullName" name="fullName" autocomplete="name" placeholder="Amina Hassan" required>
               </div>
-              <div class="form-group">
+              <div class="form-group" id="addressGroup">
                 <label class="form-label" for="address1" data-i18n="addressLabel">Address</label>
                 <input type="text" class="form-input" id="address1" name="address1" autocomplete="address-line1" placeholder="123 Example Street" required>
               </div>
-              <div class="form-group">
+              <div class="form-group" id="address2Group">
                 <label class="form-label" for="address2" data-i18n="aptLabel">Apartment, Suite, etc. (optional)</label>
                 <input type="text" class="form-input" id="address2" name="address2" autocomplete="address-line2" placeholder="Apt 4B">
               </div>
-              <div class="form-row">
+              <div class="form-row" id="intlAddress">
                 <div class="form-group">
                   <label class="form-label" for="city" data-i18n="cityLabel">City</label>
                   <input type="text" class="form-input" id="city" name="city" autocomplete="address-level2" placeholder="New York" required>
@@ -131,8 +132,28 @@
                   <input type="text" class="form-input" id="state" name="state" autocomplete="address-level1" placeholder="NY" required>
                 </div>
               </div>
-              <div class="form-row">
+              <div id="dzAddress" hidden>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="dzWilaya" data-i18n="dzWilaya">Wilaya</label>
+                    <select class="form-select" id="dzWilaya" autocomplete="address-level1"></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="dzDaira" data-i18n="dzDaira">Daïra</label>
+                    <select class="form-select" id="dzDaira" autocomplete="address-level2"></select>
+                  </div>
+                </div>
                 <div class="form-group">
+                  <label class="form-label" for="dzCommune" data-i18n="dzCommune">Commune</label>
+                  <select class="form-select" id="dzCommune" autocomplete="address-level3"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="dzDetail" data-i18n="dzDetail">Adresse exacte</label>
+                  <input type="text" class="form-input" id="dzDetail" autocomplete="address-line1" placeholder="Cité, rue, numéro…" data-i18n-placeholder="dzDetailPlaceholder" maxlength="120">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" id="postalGroup">
                   <label class="form-label" for="postalCode" data-i18n="postalLabel">Postal Code</label>
                   <input type="text" class="form-input" id="postalCode" name="postalCode" autocomplete="postal-code" placeholder="10001" required>
                 </div>
@@ -180,8 +201,8 @@
           <!-- Payment -->
           <div class="checkout-section">
             <h2 class="checkout-section-title" data-i18n="step4">4. Payment Method</h2>
-            <div class="payment-methods">
-              <div class="payment-method selected">
+            <div class="payment-methods" id="checkoutPaymentMethods">
+              <div class="payment-method selected" data-pay="card" role="button" tabindex="0" aria-pressed="true">
                 <span class="payment-radio"></span>
                 <span class="payment-icon">VISA</span>
                 <div class="payment-details">
@@ -189,39 +210,43 @@
                   <p class="payment-desc" data-i18n="payCardD">Visa, Mastercard, American Express</p>
                 </div>
               </div>
-              <div class="payment-method">
+              <div class="payment-method" data-pay="ccp" role="button" tabindex="0" aria-pressed="false" hidden>
                 <span class="payment-radio"></span>
-                <span class="payment-icon">PAY</span>
+                <span class="payment-icon">CCP</span>
                 <div class="payment-details">
-                  <p class="payment-name" data-i18n="payPayPal">PayPal</p>
-                  <p class="payment-desc" data-i18n="payPayPalD">Pay securely with your PayPal account</p>
-                </div>
-              </div>
-              <div class="payment-method">
-                <span class="payment-radio"></span>
-                <span class="payment-icon">APPLE</span>
-                <div class="payment-details">
-                  <p class="payment-name" data-i18n="payApple">Apple Pay</p>
-                  <p class="payment-desc" data-i18n="payAppleD">Fast and secure payment with Apple</p>
-                </div>
-              </div>
-              <div class="payment-method">
-                <span class="payment-radio"></span>
-                <span class="payment-icon">KLARNA</span>
-                <div class="payment-details">
-                  <p class="payment-name" data-i18n="payKlarna">Klarna</p>
-                  <p class="payment-desc" data-i18n="payKlarnaD">Pay in 3 interest-free installments in France, subject to eligibility. Options shown at checkout.</p>
+                  <p class="payment-name" data-i18n="payTransfer">CCP / BaridiMob</p>
+                  <p class="payment-desc" data-i18n="payTransferD">Virement · vérifié par notre équipe</p>
                 </div>
               </div>
             </div>
 
-            <div class="stripe-note" style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background-color: var(--color-cream); border: 1px solid var(--color-emerald); border-radius: var(--radius-sm); font-size: 0.875rem; color: var(--color-gray);">
+            <p id="paymentUnavailableNote" class="checkout-payment-note" role="status" hidden></p>
+
+            <div class="stripe-note" id="cardNote" style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background-color: var(--color-cream); border: 1px solid var(--color-emerald); border-radius: var(--radius-sm); font-size: 0.875rem; color: var(--color-gray);">
               <p><strong data-i18n="stripeNoteStrong">Secure payment: </strong><span data-i18n="stripeNote">after placing your order you will be redirected securely to Stripe Checkout to complete your payment. Your card details never touch this site.</span></p>
               <p id="checkoutReturnPolicy" role="status"></p>
             </div>
+
+            <div id="transferPanel" class="transfer-panel" hidden>
+              <h3 class="transfer-panel-title" data-i18n="transferHow">Comment ça marche</h3>
+              <ol class="transfer-steps">
+                <li><span class="transfer-step-num">1</span><p data-i18n="transferStep1">Validez votre commande : la page suivante affiche le compte Algérie Poste — CCP / BaridiMob et le montant exact.</p></li>
+                <li><span class="transfer-step-num">2</span><p data-i18n="transferStep2">Faites le virement du montant exact avec BaridiMob ou par CCP.</p></li>
+                <li><span class="transfer-step-num">3</span><p data-i18n="transferStep3">Envoyez la photo de votre reçu depuis la page de votre commande.</p></li>
+                <li><span class="transfer-step-num">4</span><p data-i18n="transferStep4">Notre équipe vérifie le virement, puis prépare votre colis.</p></li>
+              </ol>
+              <p class="transfer-pending" data-i18n="transferPendingNote">Votre commande reste en attente tant que le virement n’est pas vérifié.</p>
+              <div class="transfer-account" id="transferAccountPreview"></div>
+              <p id="transferReturnPolicy" class="transfer-policy" role="status"></p>
+            </div>
           </div>
 
-          <button class="btn btn-primary btn-lg" style="width: 100%;" id="placeOrderBtn">Place Order</button>
+          <label class="checkout-terms" for="checkoutTerms">
+            <input type="checkbox" id="checkoutTerms" autocomplete="off">
+            <span><span data-i18n="termsAccept">J’accepte les</span> <a href="terms.html" target="_blank" rel="noopener" data-i18n="termsLink">conditions d’utilisation</a> <span data-i18n="termsAnd">et la</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink">politique de confidentialité</a>. <span data-i18n="termsConfirmAmount">Je confirme le montant total affiché avant le paiement.</span></span>
+          </label>
+
+          <button class="btn btn-primary btn-lg" style="width: 100%;" id="placeOrderBtn" disabled>Place Order</button>
         </div>
 
         <!-- Order Summary -->
@@ -268,7 +293,7 @@
 
           <p class="cart-secure" style="margin-top: var(--spacing-lg);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            <span data-i18n="secureStripe">Secure 256-bit SSL encrypted checkout powered by Stripe</span>
+            <span id="secureNote" data-i18n="secureStripe">Secure 256-bit SSL encrypted checkout powered by Stripe</span>
           </p>
         </div>
 
@@ -440,6 +465,7 @@
   <script src="js/theme-toggle.js"></script>
   <script src="js/pickup-points.js"></script>
   <script src="js/pickup-selector.js"></script>
+  <script src="js/algeria.js"></script>
   <script src="js/checkout.js"></script>
   <script src="js/chatbot.js"></script>
 </body>

@@ -17,7 +17,7 @@
   };
   var PROMO_LOCAL = { WELCOME15: 0.15 };
 
-  var state = { method: 'standard', country: 'FR', settings: DEFAULTS, loaded: false, quote: null, revision: 0, configRevision: 0, paying: false };
+  var state = { method: 'standard', country: 'FR', settings: DEFAULTS, loaded: false, quote: null, revision: 0, configRevision: 0, paying: false, payment: 'card', transfer: null, currency: null };
   if(window.HN_SHIPPING_COUNTRY)state.country=window.HN_SHIPPING_COUNTRY.current()||'';
   try{var choice=JSON.parse(window.sessionStorage.getItem('hn-shipping-choice')||'null');if(choice){state.country=choice.country;state.method=choice.method;}}catch(e){}
   function methodAvailable(method){return state.settings.shipping_rules ? window.HN_SHIPPING.enabled(state.settings.shipping_rules,state.country,method) : method!=='pickup'||state.settings.pickup_enabled;}
@@ -73,17 +73,43 @@
     HN.loaded(document.querySelector('.checkout-items'));
     var apply = document.getElementById('applyDiscount'); if (apply) apply.disabled = false;
     var btn = document.getElementById('placeOrderBtn');
-    if (btn) { btn.disabled = false; btn.textContent = tr('placeOrder') + ' • ' + formatMoney(data.totals.total); }
+    if (btn) { btn.disabled = false; btn.textContent = orderLabel(data.totals.total); }
     syncPickupButton();
+    syncPaymentUI();
   }
 
-  function formatMoney(cents) {
-    return state.quote ? state.quote.currency.symbol + (cents / 100).toFixed(2) : HN.money(cents);
+  function formatMoney(cents, currency) {
+    var cur = currency || (state.quote && state.quote.currency) || state.currency;
+    if (!cur) return HN.money(cents);
+    var v = (parseInt(cents, 10) || 0) / 100;
+    if (cur.code === 'dzd') {
+      try {
+        return cur.symbol + ' ' + new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(v);
+      } catch (e) {
+        return cur.symbol + ' ' + v;
+      }
+    }
+    return cur.symbol + v.toFixed(2);
+  }
+
+  function orderLabel(total) {
+    return (state.payment === 'ccp' ? tr('placeOrderTransfer') : tr('placeOrder')) + ' \u2022 ' + formatMoney(total === undefined ? totals().total : total);
+  }
+
+  function transferReady() {
+    var t = state.transfer;
+    return !!(t && t.enabled && t.holder && (t.ccp || t.rip));
+  }
+
+  function dzd() {
+    return !!(state.quote && state.quote.currency.code === 'dzd') || !!(state.currency && state.currency.code === 'dzd');
   }
 
   function renderReturnPolicy() {
     var policy = state.quote && state.quote.return_policy, box = document.getElementById('checkoutReturnPolicy');
     if (box && policy) box.textContent = tr('returnPolicyWindow').replace('{days}', policy.days) + ' ' + tr(policy.withdrawal_payer === 'store' ? 'returnPolicyStore' : 'returnPolicyCustomer') + ' ' + tr('returnPolicyFault');
+    var transferBox = document.getElementById('transferReturnPolicy');
+    if (transferBox && state.payment === 'ccp') transferBox.textContent = tr('transferPolicyNote');
   }
 
   function refreshQuote() {
@@ -131,7 +157,7 @@
     if (totalEl) totalEl.textContent = formatMoney(t.total);
 
     var btn = document.getElementById('placeOrderBtn');
-    if (btn && !btn.disabled) btn.textContent = tr('placeOrder') + ' \u2022 ' + formatMoney(t.total);
+    if (btn && !btn.disabled) btn.textContent = (state.payment === 'ccp' ? tr('placeOrderTransfer') : tr('placeOrder')) + ' \u2022 ' + formatMoney(t.total);
   }
 
   function setEmptyCartButton() {
@@ -225,9 +251,176 @@
     return wrap;
   }
 
+  function termsAccepted() {
+    var terms = document.getElementById('checkoutTerms');
+    return !!(terms && terms.checked);
+  }
+
+  function paymentChosen() {
+    if (state.payment === 'ccp') return transferReady();
+    if (state.payment === 'card') return !dzd();
+    return false;
+  }
+
   function syncPickupButton() {
     var button = document.getElementById('placeOrderBtn');
-    if (button) button.disabled = state.paying || !state.quote || !methodAvailable(state.method) || (window.HN_CHECKOUT_CANCEL && HN_CHECKOUT_CANCEL.pending()) || (state.method === 'pickup' && (!state.pickupSelector || !state.pickupSelector.value() || (state.settings.shipping_rules && state.pickupSelector.value().country_code!==state.country)));
+    if (!button) return;
+    button.disabled = state.paying || !state.quote || !methodAvailable(state.method) || !paymentChosen() || !termsAccepted() || (window.HN_CHECKOUT_CANCEL && HN_CHECKOUT_CANCEL.pending()) || (state.method === 'pickup' && (!state.pickupSelector || !state.pickupSelector.value() || (state.settings.shipping_rules && state.pickupSelector.value().country_code!==state.country)));
+    if (!button.disabled) button.textContent = orderLabel();
+  }
+
+  /* ---------- Paiement : carte (Stripe) ou virement CCP / BaridiMob ---------- */
+
+  function paymentAvailable(method) {
+    if (method === 'ccp') return transferReady() && dzd();
+    if (method === 'card') return !dzd();
+    return false;
+  }
+
+  function configurePayment() {
+    var ccp = transferReady() && dzd(), card = !dzd();
+    if (state.payment === 'ccp' && !ccp) state.payment = '';
+    if (state.payment === 'card' && !card) state.payment = '';
+    if (!state.payment) state.payment = state.country === 'DZ' && ccp ? 'ccp' : card ? 'card' : ccp ? 'ccp' : '';
+    if (state.country === 'DZ' && ccp) state.payment = 'ccp';
+    syncPaymentUI();
+  }
+
+  function syncPaymentUI() {
+    var nodes = document.querySelectorAll('.payment-method[data-pay]');
+    nodes.forEach(function (n) {
+      var p = n.getAttribute('data-pay'), ok = paymentAvailable(p), chosen = ok && state.payment === p;
+      n.hidden = !ok;
+      n.classList.toggle('selected', chosen);
+      n.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    });
+    var cardNode = document.querySelector('.payment-method[data-pay="card"]');
+    if (cardNode && dzd()) cardNode.hidden = true;
+    var cardNote = document.getElementById('cardNote');
+    if (cardNote) cardNote.hidden = state.payment !== 'card';
+    var panel = document.getElementById('transferPanel');
+    if (panel) panel.hidden = state.payment !== 'ccp';
+    var secure = document.getElementById('secureNote');
+    if (secure) secure.textContent = tr(state.payment === 'ccp' ? 'secureTransfer' : 'secureStripe');
+    var missing = document.getElementById('paymentUnavailableNote');
+    if (missing) {
+      var none = !paymentAvailable('card') && !paymentAvailable('ccp');
+      missing.hidden = !none;
+      if (none) missing.textContent = tr(dzd() ? 'transferUnavailable' : 'paymentUnavailable');
+    }
+    renderTransferPreview();
+    syncPickupButton();
+  }
+
+  function renderTransferPreview() {
+    var box = document.getElementById('transferAccountPreview');
+    if (!box) return;
+    var t = state.transfer;
+    if (!transferReady()) { box.innerHTML = ''; return; }
+    var rows = [];
+    if (t.bank) rows.push('<div class="transfer-account-row"><span>' + esc(tr('transferBank')) + '</span><strong>' + esc(t.bank) + '</strong></div>');
+    if (t.holder) rows.push('<div class="transfer-account-row"><span>' + esc(tr('transferHolder')) + '</span><strong>' + esc(t.holder) + '</strong></div>');
+    if (t.ccp) rows.push('<div class="transfer-account-row"><span>CCP</span><strong>' + esc(t.ccp) + '</strong></div>');
+    if (t.rip) rows.push('<div class="transfer-account-row"><span>RIP</span><strong>' + esc(t.rip) + '</strong></div>');
+    box.innerHTML = rows.join('');
+    var policy = document.getElementById('transferReturnPolicy');
+    if (policy && state.quote) policy.textContent = tr('transferPolicyNote');
+  }
+
+  function wirePaymentMethods() {
+    document.querySelectorAll('.payment-method[data-pay]').forEach(function (n) {
+      n.addEventListener('click', function () {
+        if (state.paying) return;
+        var p = n.getAttribute('data-pay');
+        if (!paymentAvailable(p)) return;
+        state.payment = p;
+        syncPaymentUI();
+      });
+      n.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); n.click(); }
+      });
+    });
+    var terms = document.getElementById('checkoutTerms');
+    if (terms) terms.addEventListener('change', syncPickupButton);
+  }
+
+  /* ---------- Adresses en Algérie : wilaya / daïra / commune ---------- */
+
+  function dzMode() { return state.country === 'DZ'; }
+
+  function fillWilayas() {
+    var select = document.getElementById('dzWilaya');
+    if (!select || !window.HN_ALGERIA || select.options.length) return;
+    select.innerHTML = '<option value="" data-i18n="dzChooseWilaya">' + esc(tr('dzChooseWilaya')) + '</option>' +
+      window.HN_ALGERIA.wilayas.map(function (w) {
+        return '<option value="' + w.code + '">' + w.code + ' \u2014 ' + esc(w.name) + '</option>';
+      }).join('');
+  }
+
+  function fillDairas(keep) {
+    var w = document.getElementById('dzWilaya'), d = document.getElementById('dzDaira');
+    if (!w || !d) return;
+    var list = w.value && window.HN_ALGERIA ? window.HN_ALGERIA.dairas(w.value) : [];
+    d.innerHTML = '<option value="" data-i18n="dzChooseDaira">' + esc(tr('dzChooseDaira')) + '</option>' +
+      list.map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.name) + '</option>'; }).join('');
+    d.value = keep && list.some(function (x) { return x.name === keep; }) ? keep : '';
+    fillCommunes('');
+  }
+
+  function fillCommunes(keep) {
+    var w = document.getElementById('dzWilaya'), d = document.getElementById('dzDaira'), c = document.getElementById('dzCommune');
+    if (!w || !d || !c) return;
+    var list = w.value && d.value && window.HN_ALGERIA ? window.HN_ALGERIA.communes(w.value, d.value) : [];
+    c.innerHTML = '<option value="" data-i18n="dzChooseCommune">' + esc(tr('dzChooseCommune')) + '</option>' +
+      list.map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.name) + '</option>'; }).join('');
+    c.value = keep && list.some(function (x) { return x.name === keep; }) ? keep : '';
+    syncDzMirror();
+  }
+
+  function syncDzMirror() {
+    if (!dzMode()) return;
+    var w = document.getElementById('dzWilaya'), d = document.getElementById('dzDaira'), c = document.getElementById('dzCommune');
+    var wil = w && window.HN_ALGERIA ? window.HN_ALGERIA.wilaya(w.value) : null;
+    var comm = w && d && c && window.HN_ALGERIA ? window.HN_ALGERIA.commune(w.value, d.value, c.value) : null;
+    var city = document.getElementById('city'), stateEl = document.getElementById('state'), postal = document.getElementById('postalCode');
+    if (city) city.value = c ? c.value : '';
+    if (stateEl) stateEl.value = wil ? wil.name : '';
+    if (postal) postal.value = comm ? comm.postal : '';
+  }
+
+  function syncAlgeriaUI() {
+    var isDz = dzMode();
+    var dz = document.getElementById('dzAddress');
+    if (dz) dz.hidden = !isDz;
+    ['intlAddress', 'addressGroup', 'address2Group', 'postalGroup'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = isDz;
+    });
+    if (isDz) {
+      fillWilayas();
+      var dairas = document.getElementById('dzDaira');
+      var communes = document.getElementById('dzCommune');
+      var keepDaira = dairas ? dairas.value : '';
+      var keepCommune = communes ? communes.value : '';
+      fillDairas(keepDaira);
+      if (keepCommune) fillCommunes(keepCommune);
+      syncDzMirror();
+    }
+  }
+
+  function wireAlgeria() {
+    fillWilayas();
+    var w = document.getElementById('dzWilaya'), d = document.getElementById('dzDaira'), c = document.getElementById('dzCommune'), detail = document.getElementById('dzDetail');
+    if (w) w.addEventListener('change', function () { fillDairas(''); });
+    if (d) d.addEventListener('change', function () { fillCommunes(''); });
+    if (c) c.addEventListener('change', syncDzMirror);
+    if (detail) detail.addEventListener('input', function () { syncDzMirror(); });
+    syncAlgeriaUI();
+  }
+
+  function algeriaComplete() {
+    var w = document.getElementById('dzWilaya'), d = document.getElementById('dzDaira'), c = document.getElementById('dzCommune'), detail = document.getElementById('dzDetail');
+    return !!(w && w.value && d && d.value && c && c.value && detail && detail.value.trim());
   }
 
   function wireShippingMethods() {
@@ -249,19 +442,6 @@
     });
     var country=document.getElementById('country');
     if(country)country.addEventListener('change',function(){if(state.paying)return;state.country=country.value;state.quote=null;try{window.sessionStorage.setItem('hn-shipping-choice',JSON.stringify({country:state.country,method:state.method}));}catch(e){}if(window.HN_SHIPPING_COUNTRY)window.HN_SHIPPING_COUNTRY.choose(state.country);init(true);});
-
-    // Keep payment-step methods purely visual.
-    document.querySelectorAll('.checkout-section').forEach(function (section) {
-      var title = section.querySelector('.checkout-section-title');
-      if (title && title.getAttribute('data-i18n') === 'step4') {
-        section.querySelectorAll('.payment-method').forEach(function (m) {
-          m.addEventListener('click', function () {
-            section.querySelectorAll('.payment-method').forEach(function (x) { x.classList.remove('selected'); });
-            m.classList.add('selected');
-          });
-        });
-      }
-    });
   }
 
   function updateDeliveryUI() {
@@ -315,6 +495,8 @@
       var name = val('fullName');
       var isPickup = state.method === 'pickup';
       var pickup = isPickup && state.pickupSelector ? state.pickupSelector.value() : null;
+      var isDz = dzMode() && !isPickup;
+      var dzDetail = val('dzDetail');
 
       var payload = {
         lang: HN.lang(),
@@ -330,8 +512,8 @@
         email: email,
         customer_name: name,
         phone: val('contactPhone'),
-        address1: isPickup ? 'Retrait' : val('address1'),
-        address2: isPickup ? '' : val('address2'),
+        address1: isPickup ? 'Retrait' : isDz ? dzDetail : val('address1'),
+        address2: isPickup ? '' : isDz ? [val('dzWilaya') ? window.HN_ALGERIA.wilaya(val('dzWilaya')).name : '', val('dzDaira')].filter(Boolean).join(' / ') : val('address2'),
         city: isPickup ? 'Retrait' : val('city'),
         state: isPickup ? '' : val('state'),
         postal_code: isPickup ? '' : val('postalCode'),
@@ -339,12 +521,21 @@
         shipping_method: isPickup ? 'pickup' : state.method,
         pickup: pickup,
         delivery_type: isPickup ? 'pickup' : 'home',
+        payment_method: state.payment,
         promo: getPromo(),
         expected_total_cents: state.quote.totals.total,
         expected_currency: state.quote.currency.code,
         expected_policy_version: state.quote.return_policy.version
       };
 
+      if (!termsAccepted()) {
+        window.hnToast && hnToast(tr('checkoutError'), tr('termsRequired'), 'error');
+        return;
+      }
+      if (!paymentChosen()) {
+        window.hnToast && hnToast(tr('checkoutError'), tr(state.payment === 'ccp' ? 'transferUnavailable' : 'paymentUnavailable'), 'error');
+        return;
+      }
       if (!email || !name) {
         window.hnToast && hnToast(tr('checkoutError'), tr('checkoutErrorMsg'), 'error');
         return;
@@ -355,6 +546,9 @@
           if (state.pickupSelector && !pickup) state.pickupSelector.focus();
           return;
         }
+      } else if (isDz && !algeriaComplete()) {
+        window.hnToast && hnToast(tr('checkoutError'), tr('dzIncomplete'), 'error');
+        return;
       } else if (!payload.address1 || !payload.city || !payload.postal_code) {
         window.hnToast && hnToast(tr('checkoutError'), tr('checkoutErrorMsg'), 'error');
         return;
@@ -374,7 +568,15 @@
       })
         .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
         .then(function (out) {
-          if (out.status === 200 && out.data.url) {
+          if (out.status === 200 && out.data.redirect) {
+            try { window.localStorage.setItem('hn-transfer-link', out.data.order_number + '|' + out.data.token); } catch (e) {}
+            var target = out.data.redirect;
+            try {
+              var redirectUrl = new URL(target, window.location.href);
+              target = HN.pageUrl('transfer.html') + redirectUrl.search;
+            } catch (e) {}
+            window.location.href = target;
+          } else if (out.status === 200 && out.data.url) {
             if (window.HN_CHECKOUT_CANCEL) HN_CHECKOUT_CANCEL.remember(out.data.orderId, out.data.cancel_token);
             window.location.href = out.data.url;
           } else if (out.status === 409 && out.data.totals) {
@@ -386,7 +588,13 @@
             var error = new Error(tr(out.data.code === 'pickup_changed' ? 'pickupChanged' : 'pickupUnavailable'));
             error.pickup = true; throw error;
           } else {
-            throw new Error(out.data.error === 'Shipping unavailable' ? tr('shippingUnavailable') : out.data.error === 'promo_customer_limit' ? tr('promoCustomerLimit') : out.data.error === 'checkout_minimum' ? tr('checkoutMinimum') : tr('checkoutUnavailable'));
+            throw new Error(
+              out.data.error === 'Shipping unavailable' ? tr('shippingUnavailable')
+                : out.data.error === 'promo_customer_limit' ? tr('promoCustomerLimit')
+                  : out.data.error === 'checkout_minimum' ? tr('checkoutMinimum')
+                    : /^transfer_/.test(out.data.error || '') ? tr('transferUnavailable')
+                      : out.data.error === 'payment_method_required' ? tr('paymentUnavailable')
+                        : tr('checkoutUnavailable'));
           }
         })
         .catch(function (err) {
@@ -396,7 +604,6 @@
             if (err.pickup) state.pickupSelector.invalidate('pickupUnavailable');
           }
           btn.disabled = false;
-          btn.textContent = tr('placeOrder') + ' \u2022 ' + formatMoney(totals().total);
           syncPickupButton();
           window.hnToast && hnToast(tr('checkoutError'), err.message || tr('demoMsg'), 'error');
         });
@@ -437,6 +644,10 @@
         } else {
           state.settings = DEFAULTS;
         }
+        if (data) {
+          if (data.transfer) state.transfer = data.transfer;
+          if (data.currency) state.currency = data.currency;
+        }
       })
       .then(function () {
         if(configRequest!==state.configRevision)return;
@@ -444,17 +655,21 @@
         state.loaded = true;
         if (!state.wired) {
           wireShippingMethods();
+          wirePaymentMethods();
+          wireAlgeria();
           wirePromo();
           wirePlaceOrder();
           state.wired = true;
         }
+        configurePayment();
+        syncAlgeriaUI();
         renderShippingMethodPrices();
         updateDeliveryUI();
       });
     refreshQuote();
   }
 
-  document.addEventListener('langchange', function () { if (state.loaded) { configureCountry();renderShippingMethodPrices(); } renderSummary(); renderReturnPolicy(); syncPickupButton(); });
+  document.addEventListener('langchange', function () { if (state.loaded) { configureCountry();renderShippingMethodPrices(); } renderSummary(); renderReturnPolicy(); syncPaymentUI(); syncAlgeriaUI(); syncPickupButton(); });
   document.addEventListener('hn:config', function () { if (state.loaded && !state.paying) init(true); });
   if(typeof window.setInterval==='function')window.setInterval(function(){if(!document.hidden&&state.loaded&&!state.paying)init(true);},30000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&state.loaded&&!state.paying)init(true);});
