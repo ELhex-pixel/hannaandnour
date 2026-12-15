@@ -1,0 +1,1438 @@
+{
+  "version": 1,
+  "currency": "eur",
+  "drafts": true,
+  "provisional_prices_and_stock": true,
+  "size": "Taille unique",
+  "fit": "36–46",
+  "photos": [
+    {
+      "sku": "HN-PREP-VZ01",
+      "color": "Gris clair",
+      "file": "photos/veste-courte-zippee-structuree--gris-clair--1.webp",
+      "source_file": "exec-6ef5dbe6-996b-447d-b6ee-2d4913df900f.png",
+      "sha256": "b5285cdddf3684936a22f4dba0a0e27ed0b41d0f6965ac8bc6c94845c1867a15",
+      "bytes": 154814,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VZ01",
+      "color": "Gris clair",
+      "file": "photos/veste-courte-zippee-structuree--gris-clair--2.webp",
+      "source_file": "exec-fe0ef11a-232b-4f49-90fd-b69bd3f9dda1.png",
+      "sha256": "566d02f320c5cd956eb458a66e72461c9b5207aed1f730fa87f01971a172ccdb",
+      "bytes": 194878,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VZ01",
+      "color": "Noir",
+      "file": "photos/veste-courte-zippee-structuree--noir--1.webp",
+      "source_file": "exec-167ec084-2fac-495c-abeb-d60551e7bf17.png",
+      "sha256": "4640de85ab5c0aae2c3641d1d9462b43eb241165d07c114d9ab99f4864af1cd7",
+      "bytes": 177924,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VZ01",
+      "color": "Noir",
+      "file": "photos/veste-courte-zippee-structuree--noir--2.webp",
+      "source_file": "exec-17410b14-54e6-451b-bddd-2d7648368c4e.png",
+      "sha256": "47b7823b414b87d04000ddab1b8af401fa5cba82304b153ab7daa3548de8c911",
+      "bytes": 200928,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "color": "Beige",
+      "file": "photos/veste-ample-attaches-decoratives--beige--1.webp",
+      "source_file": "exec-3f1ecff0-adfd-4ef3-b9f0-115b3606c693.png",
+      "sha256": "08d25d5c4c8345b57c315bb5da558959b0840082264d2a9240e91e92aaefcfa0",
+      "bytes": 214628,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "color": "Beige",
+      "file": "photos/veste-ample-attaches-decoratives--beige--2.webp",
+      "source_file": "exec-47a33795-4a6d-452b-8f48-e6794d8a36dc.png",
+      "sha256": "969e24b5395f0a3f50551dbf642095b83359b78189939222293bef69c6c6ea60",
+      "bytes": 232350,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "color": "Gris clair",
+      "file": "photos/veste-ample-attaches-decoratives--gris-clair--1.webp",
+      "source_file": "exec-0ea9bf81-bd32-46c8-bbbc-c84e457079d9.png",
+      "sha256": "3ca15a7b8dd4ad17f021b8db8facd440b47bcb783725b53672f5789fdeb1833d",
+      "bytes": 225308,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "color": "Gris clair",
+      "file": "photos/veste-ample-attaches-decoratives--gris-clair--2.webp",
+      "source_file": "exec-11b53d59-a941-4800-ac47-6b607839b227.png",
+      "sha256": "08a750c753eb928b25bf713266796d822ac152d952323b03617d456f10eea844",
+      "bytes": 215684,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "color": "Noir",
+      "file": "photos/veste-ample-attaches-decoratives--noir--1.webp",
+      "source_file": "exec-86d4ae62-32e9-4fe7-ba28-9391be0aa4a9.png",
+      "sha256": "094e91ba2c0f5647e5087ec46bb76f28e5fa4ddb4d62fbad03f3a1e6d22106d3",
+      "bytes": 183656,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "color": "Marron",
+      "file": "photos/veste-ample-attaches-decoratives--marron--1.webp",
+      "source_file": "exec-f3190780-1898-4e69-a1df-e68bbc5f87b2.png",
+      "sha256": "98c4544313df000699504e7f657fee68d8239393fbbc0adabf31f73cc25ee1fb",
+      "bytes": 197528,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "color": "Marron",
+      "file": "photos/veste-ample-attaches-decoratives--marron--2.webp",
+      "source_file": "exec-ee3eafcf-e641-4302-a1e8-bac3c5146dd7.png",
+      "sha256": "ab010aabd30f2ab3bc3e10405d4a905ed3982f0cf8350ea52bd73701a1337e2c",
+      "bytes": 283384,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "color": "Noir",
+      "file": "photos/blazer-poignets-contrastes--noir--1.webp",
+      "source_file": "exec-1d3ba9d8-5e29-4c9d-959c-1d77577ab3de.png",
+      "sha256": "5be575f64cf43b43f347cf18035900db88f098b67efe7c4baff22025a1dd734b",
+      "bytes": 174506,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "color": "Noir",
+      "file": "photos/blazer-poignets-contrastes--noir--2.webp",
+      "source_file": "exec-1f77e3aa-b2b8-41c3-a119-dc3c7aa4f2e2.png",
+      "sha256": "1e27c1fee72e1f692a78a7f72d85b8627cbb20b6ea52349f75d6c0e00c82675e",
+      "bytes": 212780,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "color": "Marron",
+      "file": "photos/blazer-poignets-contrastes--marron--1.webp",
+      "source_file": "exec-20ff7067-9e99-4cc3-a9f8-f9b901598fef.png",
+      "sha256": "0f7c5c445f274007e5f94ee37fa77d1ec440efae42b23741583c8e3424b86386",
+      "bytes": 246534,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "color": "Marron",
+      "file": "photos/blazer-poignets-contrastes--marron--2.webp",
+      "source_file": "exec-aef82b2b-6af4-4a07-80dc-2fb37cf17b58.png",
+      "sha256": "dccfbbec22f8d07979e62fcd8de93cc39084ab22cfc8321790779ecbd3734b38",
+      "bytes": 186282,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "color": "Bleu marine",
+      "file": "photos/blazer-poignets-contrastes--bleu-marine--1.webp",
+      "source_file": "exec-a3776c55-b8ff-4381-b40e-21c54fc7c28e.png",
+      "sha256": "d3fb46715ac33244f6c5df842ca632bfe7f4bb4f34ee6180b92b0cce68e62140",
+      "bytes": 174004,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "color": "Bleu marine",
+      "file": "photos/blazer-poignets-contrastes--bleu-marine--2.webp",
+      "source_file": "exec-ba928ee6-50c0-4866-b76f-9eff2580bd71.png",
+      "sha256": "03f85df97422b45125afa75927f74843c279f2c43f25089367e90b0952800e2b",
+      "bytes": 175832,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-ER04",
+      "color": "Gris clair",
+      "file": "photos/ensemble-col-rond-pantalon-large--gris-clair--1.webp",
+      "source_file": "exec-4d3088f8-6062-4bfa-99d5-4a9acae79241.png",
+      "sha256": "044587fbcee2beac605a65b248400a1074c4cff438e822cf4b08ced9b6667e63",
+      "bytes": 253796,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-ER04",
+      "color": "Gris clair",
+      "file": "photos/ensemble-col-rond-pantalon-large--gris-clair--2.webp",
+      "source_file": "exec-b1e6d767-2fec-4cc6-9cb2-31cd671a5a3a.png",
+      "sha256": "2af2abe5ae63240ed54e52b2a23c236691ba8645d5cddeb2d5b73f72e84e5e27",
+      "bytes": 242006,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-ER04",
+      "color": "Noir",
+      "file": "photos/ensemble-col-rond-pantalon-large--noir--1.webp",
+      "source_file": "exec-25293039-7b14-4b23-b05f-cd3d2c815da3.png",
+      "sha256": "0dfb697972243e3521401d50eb614498f6fedd1c5f131987dc12f97215d56df8",
+      "bytes": 156160,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-ER04",
+      "color": "Noir",
+      "file": "photos/ensemble-col-rond-pantalon-large--noir--2.webp",
+      "source_file": "exec-2b198c35-d56d-49fd-bc90-94118958ac83.png",
+      "sha256": "cb2845d6c87429bb7912fc78a7d942005695c46f3307eafb34b0df3c535310e9",
+      "bytes": 182800,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Anthracite",
+      "file": "photos/cape-courte-manches-larges--anthracite--1.webp",
+      "source_file": "exec-19428f8f-3806-4446-a403-72bc4b211224.png",
+      "sha256": "254d70c9b436d26d7dd79879e0d5a3f375cdd236fa702d35106e31567a260d66",
+      "bytes": 237794,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Anthracite",
+      "file": "photos/cape-courte-manches-larges--anthracite--2.webp",
+      "source_file": "exec-48058d56-0b36-477f-89d4-70f0ae709379.png",
+      "sha256": "fc0fe252340f3c600918f88a2120b413e6851f43426449dfcfef1ada142deef2",
+      "bytes": 244234,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Gris clair",
+      "file": "photos/cape-courte-manches-larges--gris-clair--1.webp",
+      "source_file": "exec-4a5058f0-f001-417e-96cd-89307646e1ee.png",
+      "sha256": "55f61a171211d7582b79f70993011860d17129b2c0118999fbb400cf9181f416",
+      "bytes": 247512,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Gris clair",
+      "file": "photos/cape-courte-manches-larges--gris-clair--2.webp",
+      "source_file": "exec-8bc8f314-3cbf-48a8-8c74-9dfb6a42dee2.png",
+      "sha256": "b430016c4252d2244016464be08d9cb6b1384d329909dca6f169178da691e2db",
+      "bytes": 264450,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Noir",
+      "file": "photos/cape-courte-manches-larges--noir--1.webp",
+      "source_file": "exec-a5daaf8f-0ae6-470c-883c-31d7dc6431de.png",
+      "sha256": "cefc02f8255651571300cfd3730a0835b5d3a3cac7be9a7105308bcb6e4af146",
+      "bytes": 164124,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Noir",
+      "file": "photos/cape-courte-manches-larges--noir--2.webp",
+      "source_file": "exec-b977ebf6-b972-44f4-bdff-f218c4836215.png",
+      "sha256": "6c78fa6c809ec5916ae75ed5dfb4071b30f236439e30fceccb53530e6f521382",
+      "bytes": 188980,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Bleu marine",
+      "file": "photos/cape-courte-manches-larges--bleu-marine--1.webp",
+      "source_file": "exec-064b7912-b155-4251-bb21-fd769a21f739.png",
+      "sha256": "3e9e7cafbbf3eb8a1ce98e6ce6e5b4c4fc4877b065f87d26f9270bbf169d5470",
+      "bytes": 197746,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Bleu marine",
+      "file": "photos/cape-courte-manches-larges--bleu-marine--2.webp",
+      "source_file": "exec-2288add9-d811-4494-a7ef-3f7054c64d7e.png",
+      "sha256": "f69195c0173c7d1a0c5bcb42ce270e010e0ca24bbe1e013b7405f25db8e431e2",
+      "bytes": 162498,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Bordeaux",
+      "file": "photos/cape-courte-manches-larges--bordeaux--1.webp",
+      "source_file": "exec-93542289-667b-47a3-8bad-a753fde8b5cd.png",
+      "sha256": "971fe8ed3d386933443bfc83e14b320759fc0a6fe8eebdad5a9f085bdad76fc3",
+      "bytes": 147430,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Bordeaux",
+      "file": "photos/cape-courte-manches-larges--bordeaux--2.webp",
+      "source_file": "exec-cd6d52e5-bc04-4df1-82b7-89bab5f9a75e.png",
+      "sha256": "93d8146a1abe23ed006481a967e6b3c9bbb057e47db576190759749e285bef1c",
+      "bytes": 225696,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Taupe",
+      "file": "photos/cape-courte-manches-larges--taupe--1.webp",
+      "source_file": "exec-b729ce87-da46-499d-aeab-2a187e245f52.png",
+      "sha256": "8ba5fde63c12edc7c2f73d55fb51f7f9ddbc7844f0c49320217bc9446319adf4",
+      "bytes": 163426,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Marron",
+      "file": "photos/cape-courte-manches-larges--marron--1.webp",
+      "source_file": "exec-98fc83ea-d921-49de-a2b8-c5e7d7b34e09.png",
+      "sha256": "0e53cd056da3da4385f79c1b47f2f0a83e8675f8ddb654713cca9d439172916b",
+      "bytes": 169160,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "color": "Marron",
+      "file": "photos/cape-courte-manches-larges--marron--2.webp",
+      "source_file": "exec-7820c43a-0fb4-4246-ba1d-dd0043a9916e.png",
+      "sha256": "b1588c7175f9717814587e46e4583109263df03dbcf144fb6e55c176a09c3961",
+      "bytes": 193046,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "color": "Noir",
+      "file": "photos/ensemble-zip-tirette-anneau--noir--1.webp",
+      "source_file": "exec-4b6b82ae-6170-4c70-be55-342052595236.png",
+      "sha256": "9a5cbbc37b239057323efc02d441dd42033d4c1818ed7718e5ebbe5aa247851f",
+      "bytes": 164080,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "color": "Noir",
+      "file": "photos/ensemble-zip-tirette-anneau--noir--2.webp",
+      "source_file": "exec-4dd665b3-107b-4508-b15f-cc768b851870.png",
+      "sha256": "bb17ec66786e0b11639c1ff49414e415cfd6d29abe0db33db156a7b43850a97e",
+      "bytes": 139896,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "color": "Gris clair",
+      "file": "photos/ensemble-zip-tirette-anneau--gris-clair--1.webp",
+      "source_file": "exec-5ecb2407-48fb-47fc-8d65-5e2c1911c321.png",
+      "sha256": "700fde8d371122b6705bf17f53147e97c629de2b489c38b9f08a9d3a72c0ec26",
+      "bytes": 204706,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "color": "Gris clair",
+      "file": "photos/ensemble-zip-tirette-anneau--gris-clair--2.webp",
+      "source_file": "exec-e2e87d86-dc6f-4fcc-bb77-e518e7bad1ef.png",
+      "sha256": "082e4e82ecda5702785fad76b833ea53d9ed2dd937362527080fa44c6c285c93",
+      "bytes": 209254,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "color": "Taupe",
+      "file": "photos/ensemble-zip-tirette-anneau--taupe--1.webp",
+      "source_file": "exec-5def9b6f-a27f-407e-be0f-1ed66104fe01.png",
+      "sha256": "b6bc5ef575b6e4fa3dd4a898e53df457ba3a6531c10972fd5363f8a0468e604a",
+      "bytes": 160156,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "color": "Taupe",
+      "file": "photos/ensemble-zip-tirette-anneau--taupe--2.webp",
+      "source_file": "exec-5119408b-2840-4d0c-8008-d9245d23f9ef.png",
+      "sha256": "ed2d70d5cffedc45b4a038dd724f62d0fab25cec5a19b231a606992af667e083",
+      "bytes": 173792,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "color": "Gris",
+      "file": "photos/pantalon-large-taille-croisee--gris--1.webp",
+      "source_file": "exec-5bb0febb-fab0-45f6-9a01-be8680a17670.png",
+      "sha256": "dba3fdb5bb1dc114d304ab0ced58dc1e9b79bcf48f6f8b8a6e71af6fd6655f70",
+      "bytes": 148114,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "color": "Gris",
+      "file": "photos/pantalon-large-taille-croisee--gris--2.webp",
+      "source_file": "exec-c758dca2-c144-43e1-a1c7-2144d727e9b1.png",
+      "sha256": "09576631a310763fd442d2cf1fe1fbae7e6b0d2faca79d7aaacc26f7395521c7",
+      "bytes": 212138,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "color": "Bordeaux",
+      "file": "photos/pantalon-large-taille-croisee--bordeaux--1.webp",
+      "source_file": "exec-5f095e09-7bdf-49b4-97d9-365c1ca37f33.png",
+      "sha256": "e67bac90481deaeefaf12118ad3b58bfb95815bc98bb80971a91eb04a6356be2",
+      "bytes": 189702,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "color": "Bordeaux",
+      "file": "photos/pantalon-large-taille-croisee--bordeaux--2.webp",
+      "source_file": "exec-0b616108-82af-4b79-92f1-c5086364b714.png",
+      "sha256": "831750736c0fb04337ae891f3c9446907e82a644403e0ea00407de9ab4eb009c",
+      "bytes": 208794,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "color": "Taupe",
+      "file": "photos/pantalon-large-taille-croisee--taupe--1.webp",
+      "source_file": "exec-d5facc6d-d57d-4ebe-a77a-a7ff335c41b5.png",
+      "sha256": "ca77ea930e9654d95614e365c965e0c60ce29015c14b2bf32cf6a087bf44e85f",
+      "bytes": 175194,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "color": "Taupe",
+      "file": "photos/pantalon-large-taille-croisee--taupe--2.webp",
+      "source_file": "exec-1919a6e6-00f0-4688-8520-d413ce667ba9.png",
+      "sha256": "45cc1bbbf88130aba1a8d613ce61db790271af0c66d860bb39da9d565ae654ab",
+      "bytes": 206472,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "color": "Noir",
+      "file": "photos/pantalon-large-taille-croisee--noir--1.webp",
+      "source_file": "exec-f5503f9a-9438-4b73-aba9-a696409f3d4b.png",
+      "sha256": "31260ec05b64dd9047f90f59401c20fa9d8105aaa923108f87c4272eed1cd59c",
+      "bytes": 146158,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "color": "Noir",
+      "file": "photos/gilet-long-texture-ceinture--noir--1.webp",
+      "source_file": "exec-84bb1f69-92e9-457e-b460-7f7725892b72.png",
+      "sha256": "1376010d2bc85894ddb45853dc4988a13a680f09273ac10e22edceaec5ef1730",
+      "bytes": 306526,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "color": "Noir",
+      "file": "photos/gilet-long-texture-ceinture--noir--2.webp",
+      "source_file": "exec-800b9571-5727-41a9-8252-3ffd6555d43e.png",
+      "sha256": "16cf81158fe8fa6b36d199abc366dfb2f35c9bc9fc88094bbf086f19a3955123",
+      "bytes": 278410,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "color": "Beige",
+      "file": "photos/gilet-long-texture-ceinture--beige--1.webp",
+      "source_file": "exec-769defba-3a80-4887-99ee-dd74babb4cca.png",
+      "sha256": "9306c4cb13ae186d0ee1d359f48a08e103b4fe3f0cc733983e94c9fd08bf3b16",
+      "bytes": 233456,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "color": "Beige",
+      "file": "photos/gilet-long-texture-ceinture--beige--2.webp",
+      "source_file": "exec-a36328bc-8f70-4626-bd13-f2b297d5d34a.png",
+      "sha256": "8afb1b0732e8ddbc6d89f52101e2ae98c47e623c53c054a456f29187b17d0c78",
+      "bytes": 294048,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "color": "Rose",
+      "file": "photos/gilet-long-texture-ceinture--rose--1.webp",
+      "source_file": "exec-8492a784-0551-4e96-8837-ad00fbfdf96a.png",
+      "sha256": "99b59c6c15e3544006e190776c2808d334e05c3bc97caff3a38184b4fa46a37a",
+      "bytes": 194780,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "color": "Rose",
+      "file": "photos/gilet-long-texture-ceinture--rose--2.webp",
+      "source_file": "exec-ecd85939-127e-40e0-8fce-4a61995861f1.png",
+      "sha256": "79a4950f6bd925f658206e8961fc7c48f826717f9dc13b9fc6189a6f38ce0dd7",
+      "bytes": 296980,
+      "width": 1086,
+      "height": 1448
+    }
+  ],
+  "products": [
+    {
+      "sku": "HN-PREP-VZ01",
+      "slug": "veste-courte-zippee-structuree",
+      "category": "jacket",
+      "price_cents": 4290,
+      "compare_at_price_cents": null,
+      "colors": [
+        "Gris clair",
+        "Noir"
+      ],
+      "sizes": [
+        "Taille unique"
+      ],
+      "fabrics": [],
+      "occasions": [],
+      "image": "photos/veste-courte-zippee-structuree--gris-clair--1.webp",
+      "gallery": [
+        {
+          "src": "photos/veste-courte-zippee-structuree--gris-clair--1.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/veste-courte-zippee-structuree--gris-clair--2.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/veste-courte-zippee-structuree--noir--1.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/veste-courte-zippee-structuree--noir--2.webp",
+          "color": "Noir"
+        }
+      ],
+      "active": false,
+      "is_featured": false,
+      "is_bestseller": false,
+      "badge": null,
+      "opacity": "unspecified",
+      "video_url": "",
+      "variants": [
+        {
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 14,
+          "active": true
+        },
+        {
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 13,
+          "active": true
+        }
+      ],
+      "name_fr": "Veste courte zippée structurée",
+      "description_fr": "Une veste à col montant, fermeture zippée et lignes verticales qui soulignent la coupe. Les manches longues légèrement évasées apportent une silhouette nette. À associer à un pantalon ou un jean selon vos envies.",
+      "features_fr": [
+        "Col montant",
+        "Zip sur le devant",
+        "Lignes verticales visibles",
+        "Manches longues légèrement évasées"
+      ],
+      "fabric_comp_fr": "",
+      "care_fr": [],
+      "measurements_fr": "",
+      "name_en": "Structured zip-front jacket",
+      "description_en": "A stand-collar jacket with a front zip and vertical lines that define the cut. Long sleeves with slightly flared openings give it a clean silhouette. Style it with trousers or denim.",
+      "features_en": [
+        "Stand collar",
+        "Front zip",
+        "Visible vertical lines",
+        "Long, slightly flared sleeves"
+      ],
+      "fabric_comp_en": "",
+      "care_en": [],
+      "measurements_en": "",
+      "name_ar": "سترة قصيرة بسحاب وقصة محددة",
+      "description_ar": "سترة بياقة مرتفعة وسحاب أمامي وخطوط طولية تحدد القصة. أكمام طويلة بنهايات متسعة قليلاً لإطلالة واضحة الخطوط. يمكن تنسيقها مع بنطال أو جينز.",
+      "features_ar": [
+        "ياقة مرتفعة",
+        "سحاب أمامي",
+        "خطوط طولية ظاهرة",
+        "أكمام طويلة متسعة قليلاً"
+      ],
+      "fabric_comp_ar": "",
+      "care_ar": [],
+      "measurements_ar": "",
+      "fit_fr": "Taille unique : du 36 au 46.",
+      "fit_en": "One size: EU 36 to 46.",
+      "fit_ar": "مقاس واحد: من 36 إلى 46 بالمقاسات الأوروبية."
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "slug": "veste-ample-attaches-decoratives",
+      "category": "jacket",
+      "price_cents": 4790,
+      "compare_at_price_cents": null,
+      "colors": [
+        "Beige",
+        "Gris clair",
+        "Noir",
+        "Marron"
+      ],
+      "sizes": [
+        "Taille unique"
+      ],
+      "fabrics": [],
+      "occasions": [],
+      "image": "photos/veste-ample-attaches-decoratives--beige--1.webp",
+      "gallery": [
+        {
+          "src": "photos/veste-ample-attaches-decoratives--beige--1.webp",
+          "color": "Beige"
+        },
+        {
+          "src": "photos/veste-ample-attaches-decoratives--beige--2.webp",
+          "color": "Beige"
+        },
+        {
+          "src": "photos/veste-ample-attaches-decoratives--gris-clair--1.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/veste-ample-attaches-decoratives--gris-clair--2.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/veste-ample-attaches-decoratives--noir--1.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/veste-ample-attaches-decoratives--marron--1.webp",
+          "color": "Marron"
+        },
+        {
+          "src": "photos/veste-ample-attaches-decoratives--marron--2.webp",
+          "color": "Marron"
+        }
+      ],
+      "active": false,
+      "is_featured": false,
+      "is_bestseller": false,
+      "badge": null,
+      "opacity": "unspecified",
+      "video_url": "",
+      "variants": [
+        {
+          "color": "Beige",
+          "size": "Taille unique",
+          "stock": 15,
+          "active": true
+        },
+        {
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 23,
+          "active": true
+        },
+        {
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 17,
+          "active": true
+        },
+        {
+          "color": "Marron",
+          "size": "Taille unique",
+          "stock": 14,
+          "active": true
+        }
+      ],
+      "name_fr": "Veste ample à attaches décoratives",
+      "description_fr": "Une veste à ouverture en V, aux manches larges et aux attaches décoratives horizontales sur le devant. La coupe évasée et les poches visibles donnent du caractère au modèle. Certains coloris présentent un motif en relief.",
+      "features_fr": [
+        "Ouverture en V",
+        "Attaches décoratives devant",
+        "Coupe ample et évasée",
+        "Manches larges"
+      ],
+      "fabric_comp_fr": "",
+      "care_fr": [],
+      "measurements_fr": "",
+      "name_en": "Loose jacket with decorative fastenings",
+      "description_en": "A jacket with a V-shaped opening, wide sleeves and horizontal decorative fastenings at the front. A flared cut and visible pockets define the design. Some colors show a raised-pattern effect.",
+      "features_en": [
+        "V-shaped opening",
+        "Decorative front fastenings",
+        "Loose, flared cut",
+        "Wide sleeves"
+      ],
+      "fabric_comp_en": "",
+      "care_en": [],
+      "measurements_en": "",
+      "name_ar": "سترة واسعة بإغلاقات زخرفية",
+      "description_ar": "سترة بفتحة على شكل V وأكمام واسعة وإغلاقات زخرفية أفقية في الأمام. تمنح القصة المتسعة والجيوب الظاهرة طابعاً مميزاً، مع تأثير نقشة بارزة في بعض الألوان.",
+      "features_ar": [
+        "فتحة على شكل V",
+        "إغلاقات أمامية زخرفية",
+        "قصة واسعة ومتسعة",
+        "أكمام واسعة"
+      ],
+      "fabric_comp_ar": "",
+      "care_ar": [],
+      "measurements_ar": "",
+      "fit_fr": "Taille unique : du 36 au 46.",
+      "fit_en": "One size: EU 36 to 46.",
+      "fit_ar": "مقاس واحد: من 36 إلى 46 بالمقاسات الأوروبية."
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "slug": "blazer-poignets-contrastes",
+      "category": "jacket",
+      "price_cents": 4490,
+      "compare_at_price_cents": null,
+      "colors": [
+        "Noir",
+        "Marron",
+        "Bleu marine"
+      ],
+      "sizes": [
+        "Taille unique"
+      ],
+      "fabrics": [],
+      "occasions": [],
+      "image": "photos/blazer-poignets-contrastes--noir--1.webp",
+      "gallery": [
+        {
+          "src": "photos/blazer-poignets-contrastes--noir--1.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/blazer-poignets-contrastes--noir--2.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/blazer-poignets-contrastes--marron--1.webp",
+          "color": "Marron"
+        },
+        {
+          "src": "photos/blazer-poignets-contrastes--marron--2.webp",
+          "color": "Marron"
+        },
+        {
+          "src": "photos/blazer-poignets-contrastes--bleu-marine--1.webp",
+          "color": "Bleu marine"
+        },
+        {
+          "src": "photos/blazer-poignets-contrastes--bleu-marine--2.webp",
+          "color": "Bleu marine"
+        }
+      ],
+      "active": false,
+      "is_featured": false,
+      "is_bestseller": false,
+      "badge": null,
+      "opacity": "unspecified",
+      "video_url": "",
+      "variants": [
+        {
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 16,
+          "active": true
+        },
+        {
+          "color": "Marron",
+          "size": "Taille unique",
+          "stock": 22,
+          "active": true
+        },
+        {
+          "color": "Bleu marine",
+          "size": "Taille unique",
+          "stock": 14,
+          "active": true
+        }
+      ],
+      "name_fr": "Blazer à poignets contrastés",
+      "description_fr": "Un blazer à revers, fermé par un bouton et accompagné de poches à rabat. Les poignets retournés laissent apparaître un contraste clair à fines rayures. Sa coupe droite permet de l’associer facilement à différents bas.",
+      "features_fr": [
+        "Revers classiques",
+        "Fermeture à un bouton",
+        "Poches à rabat",
+        "Poignets contrastés à rayures"
+      ],
+      "fabric_comp_fr": "",
+      "care_fr": [],
+      "measurements_fr": "",
+      "name_en": "Blazer with contrasting cuffs",
+      "description_en": "A lapel blazer with a single-button fastening and flap pockets. Turned-back cuffs reveal a light contrast with fine stripes. Its straight cut pairs easily with different bottoms.",
+      "features_en": [
+        "Classic lapels",
+        "Single-button fastening",
+        "Flap pockets",
+        "Contrasting striped cuffs"
+      ],
+      "fabric_comp_en": "",
+      "care_en": [],
+      "measurements_en": "",
+      "name_ar": "بليزر بأساور متباينة",
+      "description_ar": "بليزر بياقة ذات طيات وزر أمامي واحد وجيوب بغطاء. تُظهر الأساور المطوية تبايناً فاتحاً بخطوط دقيقة، وتناسب قصته المستقيمة تنسيقات متنوعة.",
+      "features_ar": [
+        "ياقة بطيات كلاسيكية",
+        "إغلاق بزر واحد",
+        "جيوب بغطاء",
+        "أساور متباينة بخطوط"
+      ],
+      "fabric_comp_ar": "",
+      "care_ar": [],
+      "measurements_ar": "",
+      "fit_fr": "Taille unique : du 36 au 46.",
+      "fit_en": "One size: EU 36 to 46.",
+      "fit_ar": "مقاس واحد: من 36 إلى 46 بالمقاسات الأوروبية."
+    },
+    {
+      "sku": "HN-PREP-ER04",
+      "slug": "ensemble-col-rond-pantalon-large",
+      "category": "top",
+      "price_cents": 5990,
+      "compare_at_price_cents": null,
+      "colors": [
+        "Gris clair",
+        "Noir"
+      ],
+      "sizes": [
+        "Taille unique"
+      ],
+      "fabrics": [],
+      "occasions": [],
+      "image": "photos/ensemble-col-rond-pantalon-large--gris-clair--1.webp",
+      "gallery": [
+        {
+          "src": "photos/ensemble-col-rond-pantalon-large--gris-clair--1.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/ensemble-col-rond-pantalon-large--gris-clair--2.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/ensemble-col-rond-pantalon-large--noir--1.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/ensemble-col-rond-pantalon-large--noir--2.webp",
+          "color": "Noir"
+        }
+      ],
+      "active": false,
+      "is_featured": false,
+      "is_bestseller": false,
+      "badge": null,
+      "opacity": "unspecified",
+      "video_url": "",
+      "variants": [
+        {
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 22,
+          "active": true
+        },
+        {
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 13,
+          "active": true
+        }
+      ],
+      "name_fr": "Ensemble à col rond et pantalon large",
+      "description_fr": "Une tenue coordonnée composée d’un haut à col rond et d’un pantalon à jambes larges. Le haut présente des manches longues et une coupe ample. Le coloris gris clair montre un motif texturé ; le noir offre un rendu plus uni.",
+      "features_fr": [
+        "Haut à col rond",
+        "Manches longues",
+        "Pantalon à jambes larges",
+        "Tenue coordonnée"
+      ],
+      "fabric_comp_fr": "",
+      "care_fr": [],
+      "measurements_fr": "",
+      "name_en": "Round-neck top and wide-leg outfit",
+      "description_en": "A coordinated outfit featuring a round-neck top and wide-leg trousers. The top has long sleeves and a loose cut. The light-gray color shows a textured pattern, while black has a more uniform appearance.",
+      "features_en": [
+        "Round-neck top",
+        "Long sleeves",
+        "Wide-leg trousers",
+        "Coordinated outfit"
+      ],
+      "fabric_comp_en": "",
+      "care_en": [],
+      "measurements_en": "",
+      "name_ar": "طقم بياقة دائرية وبنطال واسع",
+      "description_ar": "طقم متناسق يضم قطعة علوية بياقة دائرية وبنطالاً واسع الساقين. القصة العلوية واسعة بأكمام طويلة، مع نقشة ظاهرة باللون الرمادي الفاتح ومظهر أكثر تجانساً باللون الأسود.",
+      "features_ar": [
+        "قطعة علوية بياقة دائرية",
+        "أكمام طويلة",
+        "بنطال واسع الساقين",
+        "طقم متناسق"
+      ],
+      "fabric_comp_ar": "",
+      "care_ar": [],
+      "measurements_ar": "",
+      "fit_fr": "Taille unique : du 36 au 46.",
+      "fit_en": "One size: EU 36 to 46.",
+      "fit_ar": "مقاس واحد: من 36 إلى 46 بالمقاسات الأوروبية."
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "slug": "cape-courte-manches-larges",
+      "category": "jacket",
+      "price_cents": 4990,
+      "compare_at_price_cents": null,
+      "colors": [
+        "Anthracite",
+        "Gris clair",
+        "Noir",
+        "Bleu marine",
+        "Bordeaux",
+        "Taupe",
+        "Marron"
+      ],
+      "sizes": [
+        "Taille unique"
+      ],
+      "fabrics": [],
+      "occasions": [],
+      "image": "photos/cape-courte-manches-larges--anthracite--1.webp",
+      "gallery": [
+        {
+          "src": "photos/cape-courte-manches-larges--anthracite--1.webp",
+          "color": "Anthracite"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--anthracite--2.webp",
+          "color": "Anthracite"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--gris-clair--1.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--gris-clair--2.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--noir--1.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--noir--2.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--bleu-marine--1.webp",
+          "color": "Bleu marine"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--bleu-marine--2.webp",
+          "color": "Bleu marine"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--bordeaux--1.webp",
+          "color": "Bordeaux"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--bordeaux--2.webp",
+          "color": "Bordeaux"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--taupe--1.webp",
+          "color": "Taupe"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--marron--1.webp",
+          "color": "Marron"
+        },
+        {
+          "src": "photos/cape-courte-manches-larges--marron--2.webp",
+          "color": "Marron"
+        }
+      ],
+      "active": false,
+      "is_featured": false,
+      "is_bestseller": false,
+      "badge": null,
+      "opacity": "unspecified",
+      "video_url": "",
+      "variants": [
+        {
+          "color": "Anthracite",
+          "size": "Taille unique",
+          "stock": 13,
+          "active": true
+        },
+        {
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 14,
+          "active": true
+        },
+        {
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 24,
+          "active": true
+        },
+        {
+          "color": "Bleu marine",
+          "size": "Taille unique",
+          "stock": 20,
+          "active": true
+        },
+        {
+          "color": "Bordeaux",
+          "size": "Taille unique",
+          "stock": 20,
+          "active": true
+        },
+        {
+          "color": "Taupe",
+          "size": "Taille unique",
+          "stock": 15,
+          "active": true
+        },
+        {
+          "color": "Marron",
+          "size": "Taille unique",
+          "stock": 21,
+          "active": true
+        }
+      ],
+      "name_fr": "Cape courte à manches larges",
+      "description_fr": "Une cape courte au col relevé et aux manches amples, avec une silhouette évasée. Le modèle est présenté avec une ceinture sur les photos pour marquer la taille. Le rendu du tissu varie selon le coloris.",
+      "features_fr": [
+        "Coupe courte et évasée",
+        "Col relevé",
+        "Manches amples",
+        "Portée ceinturée sur les photos"
+      ],
+      "fabric_comp_fr": "",
+      "care_fr": [],
+      "measurements_fr": "",
+      "name_en": "Short cape with wide sleeves",
+      "description_en": "A short cape with a raised collar, wide sleeves and a flared silhouette. It is styled with a belt in the photos to define the waist. The fabric’s visual finish varies by color.",
+      "features_en": [
+        "Short, flared cut",
+        "Raised collar",
+        "Wide sleeves",
+        "Belted styling in the photos"
+      ],
+      "fabric_comp_en": "",
+      "care_en": [],
+      "measurements_en": "",
+      "name_ar": "كاب قصير بأكمام واسعة",
+      "description_ar": "كاب قصير بياقة مرتفعة وأكمام واسعة وقصة متسعة. يظهر مع حزام في الصور لتحديد الخصر، ويختلف المظهر البصري للخامة بحسب اللون.",
+      "features_ar": [
+        "قصة قصيرة ومتسعة",
+        "ياقة مرتفعة",
+        "أكمام واسعة",
+        "تنسيق بحزام في الصور"
+      ],
+      "fabric_comp_ar": "",
+      "care_ar": [],
+      "measurements_ar": "",
+      "fit_fr": "Taille unique : du 36 au 46.",
+      "fit_en": "One size: EU 36 to 46.",
+      "fit_ar": "مقاس واحد: من 36 إلى 46 بالمقاسات الأوروبية."
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "slug": "ensemble-zip-tirette-anneau",
+      "category": "top",
+      "price_cents": 5990,
+      "compare_at_price_cents": null,
+      "colors": [
+        "Noir",
+        "Gris clair",
+        "Taupe"
+      ],
+      "sizes": [
+        "Taille unique"
+      ],
+      "fabrics": [],
+      "occasions": [],
+      "image": "photos/ensemble-zip-tirette-anneau--noir--1.webp",
+      "gallery": [
+        {
+          "src": "photos/ensemble-zip-tirette-anneau--noir--1.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/ensemble-zip-tirette-anneau--noir--2.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/ensemble-zip-tirette-anneau--gris-clair--1.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/ensemble-zip-tirette-anneau--gris-clair--2.webp",
+          "color": "Gris clair"
+        },
+        {
+          "src": "photos/ensemble-zip-tirette-anneau--taupe--1.webp",
+          "color": "Taupe"
+        },
+        {
+          "src": "photos/ensemble-zip-tirette-anneau--taupe--2.webp",
+          "color": "Taupe"
+        }
+      ],
+      "active": false,
+      "is_featured": false,
+      "is_bestseller": false,
+      "badge": null,
+      "opacity": "unspecified",
+      "video_url": "",
+      "variants": [
+        {
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 20,
+          "active": true
+        },
+        {
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 14,
+          "active": true
+        },
+        {
+          "color": "Taupe",
+          "size": "Taille unique",
+          "stock": 20,
+          "active": true
+        }
+      ],
+      "name_fr": "Ensemble zippé à tirette anneau",
+      "description_fr": "Un ensemble coordonné avec un haut zippé et un pantalon à jambes larges. Le zip apparent se distingue par sa tirette ronde. Les manches longues et les finitions resserrées du haut contrastent avec la ligne ample du pantalon.",
+      "features_fr": [
+        "Haut zippé",
+        "Tirette ronde visible",
+        "Manches longues",
+        "Pantalon à jambes larges"
+      ],
+      "fabric_comp_fr": "",
+      "care_fr": [],
+      "measurements_fr": "",
+      "name_en": "Zip-front outfit with ring pull",
+      "description_en": "A coordinated outfit with a zip-front top and wide-leg trousers. The visible zip features a round pull. Long sleeves and gathered finishes on the top contrast with the trousers’ loose line.",
+      "features_en": [
+        "Zip-front top",
+        "Visible ring pull",
+        "Long sleeves",
+        "Wide-leg trousers"
+      ],
+      "fabric_comp_en": "",
+      "care_en": [],
+      "measurements_en": "",
+      "name_ar": "طقم بسحاب وتفصيل حلقي",
+      "description_ar": "طقم متناسق بقطعة علوية ذات سحاب وبنطال واسع الساقين. يتميز السحاب بحلقة دائرية، مع أكمام طويلة ونهايات مجمعة تقابل القصة الواسعة للبنطال.",
+      "features_ar": [
+        "قطعة علوية بسحاب",
+        "حلقة دائرية ظاهرة",
+        "أكمام طويلة",
+        "بنطال واسع الساقين"
+      ],
+      "fabric_comp_ar": "",
+      "care_ar": [],
+      "measurements_ar": "",
+      "fit_fr": "Taille unique : du 36 au 46.",
+      "fit_en": "One size: EU 36 to 46.",
+      "fit_ar": "مقاس واحد: من 36 إلى 46 بالمقاسات الأوروبية."
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "slug": "pantalon-large-taille-croisee",
+      "category": "trousers",
+      "price_cents": 3290,
+      "compare_at_price_cents": null,
+      "colors": [
+        "Gris",
+        "Bordeaux",
+        "Taupe",
+        "Noir"
+      ],
+      "sizes": [
+        "Taille unique"
+      ],
+      "fabrics": [],
+      "occasions": [],
+      "image": "photos/pantalon-large-taille-croisee--gris--1.webp",
+      "gallery": [
+        {
+          "src": "photos/pantalon-large-taille-croisee--gris--1.webp",
+          "color": "Gris"
+        },
+        {
+          "src": "photos/pantalon-large-taille-croisee--gris--2.webp",
+          "color": "Gris"
+        },
+        {
+          "src": "photos/pantalon-large-taille-croisee--bordeaux--1.webp",
+          "color": "Bordeaux"
+        },
+        {
+          "src": "photos/pantalon-large-taille-croisee--bordeaux--2.webp",
+          "color": "Bordeaux"
+        },
+        {
+          "src": "photos/pantalon-large-taille-croisee--taupe--1.webp",
+          "color": "Taupe"
+        },
+        {
+          "src": "photos/pantalon-large-taille-croisee--taupe--2.webp",
+          "color": "Taupe"
+        },
+        {
+          "src": "photos/pantalon-large-taille-croisee--noir--1.webp",
+          "color": "Noir"
+        }
+      ],
+      "active": false,
+      "is_featured": false,
+      "is_bestseller": false,
+      "badge": null,
+      "opacity": "unspecified",
+      "video_url": "",
+      "variants": [
+        {
+          "color": "Gris",
+          "size": "Taille unique",
+          "stock": 21,
+          "active": true
+        },
+        {
+          "color": "Bordeaux",
+          "size": "Taille unique",
+          "stock": 20,
+          "active": true
+        },
+        {
+          "color": "Taupe",
+          "size": "Taille unique",
+          "stock": 13,
+          "active": true
+        },
+        {
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 15,
+          "active": true
+        }
+      ],
+      "name_fr": "Pantalon large à taille croisée",
+      "description_fr": "Un pantalon à jambes larges, avec une taille dessinée par un panneau croisé et un bouton décentré. Les plis du devant accompagnent la ligne du modèle. À porter avec un haut simple ou une veste.",
+      "features_fr": [
+        "Jambes larges",
+        "Panneau croisé à la taille",
+        "Bouton décentré",
+        "Plis visibles devant"
+      ],
+      "fabric_comp_fr": "",
+      "care_fr": [],
+      "measurements_fr": "",
+      "name_en": "Wide-leg trousers with crossover waist",
+      "description_en": "Wide-leg trousers with a crossover waist panel and an off-center button. Front pleats follow the line of the design. Pair with a simple top or a jacket.",
+      "features_en": [
+        "Wide legs",
+        "Crossover waist panel",
+        "Off-center button",
+        "Visible front pleats"
+      ],
+      "fabric_comp_en": "",
+      "care_en": [],
+      "measurements_en": "",
+      "name_ar": "بنطال واسع بخصر متقاطع",
+      "description_ar": "بنطال واسع الساقين بخصر متقاطع وزر جانبي. ترافق الطيات الأمامية خطوط القصة، ويمكن تنسيقه مع قطعة علوية بسيطة أو سترة.",
+      "features_ar": [
+        "ساقان واسعتان",
+        "تفصيل متقاطع عند الخصر",
+        "زر جانبي",
+        "طيات أمامية ظاهرة"
+      ],
+      "fabric_comp_ar": "",
+      "care_ar": [],
+      "measurements_ar": "",
+      "fit_fr": "Taille unique : du 36 au 46.",
+      "fit_en": "One size: EU 36 to 46.",
+      "fit_ar": "مقاس واحد: من 36 إلى 46 بالمقاسات الأوروبية."
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "slug": "gilet-long-texture-ceinture",
+      "category": "jacket",
+      "price_cents": 6990,
+      "compare_at_price_cents": null,
+      "colors": [
+        "Noir",
+        "Beige",
+        "Rose"
+      ],
+      "sizes": [
+        "Taille unique"
+      ],
+      "fabrics": [],
+      "occasions": [],
+      "image": "photos/gilet-long-texture-ceinture--noir--1.webp",
+      "gallery": [
+        {
+          "src": "photos/gilet-long-texture-ceinture--noir--1.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/gilet-long-texture-ceinture--noir--2.webp",
+          "color": "Noir"
+        },
+        {
+          "src": "photos/gilet-long-texture-ceinture--beige--1.webp",
+          "color": "Beige"
+        },
+        {
+          "src": "photos/gilet-long-texture-ceinture--beige--2.webp",
+          "color": "Beige"
+        },
+        {
+          "src": "photos/gilet-long-texture-ceinture--rose--1.webp",
+          "color": "Rose"
+        },
+        {
+          "src": "photos/gilet-long-texture-ceinture--rose--2.webp",
+          "color": "Rose"
+        }
+      ],
+      "active": false,
+      "is_featured": false,
+      "is_bestseller": false,
+      "badge": null,
+      "opacity": "unspecified",
+      "video_url": "",
+      "variants": [
+        {
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 14,
+          "active": true
+        },
+        {
+          "color": "Beige",
+          "size": "Taille unique",
+          "stock": 23,
+          "active": true
+        },
+        {
+          "color": "Rose",
+          "size": "Taille unique",
+          "stock": 22,
+          "active": true
+        }
+      ],
+      "name_fr": "Gilet long texturé à ceinture",
+      "description_fr": "Un gilet long ouvert, à l’aspect texturé et ponctué de détails contrastés. Les manches longues à revers, les grandes poches et la ceinture à nouer structurent sa silhouette. Les photos montrent plusieurs façons de le porter sur une tenue simple.",
+      "features_fr": [
+        "Coupe longue ouverte",
+        "Aspect texturé",
+        "Grandes poches",
+        "Ceinture à nouer visible"
+      ],
+      "fabric_comp_fr": "",
+      "care_fr": [],
+      "measurements_fr": "",
+      "name_en": "Long textured belted jacket",
+      "description_en": "A long open-front jacket with a textured appearance and contrasting details. Long turned-back sleeves, large pockets and a tie belt define its silhouette. The photos show different ways to layer it over a simple outfit.",
+      "features_en": [
+        "Long, open-front cut",
+        "Textured appearance",
+        "Large pockets",
+        "Visible tie belt"
+      ],
+      "fabric_comp_en": "",
+      "care_en": [],
+      "measurements_en": "",
+      "name_ar": "سترة طويلة بنقشة وحزام",
+      "description_ar": "سترة طويلة مفتوحة ذات مظهر منقوش وتفاصيل متباينة. تحدد الأكمام المطوية والجيوب الكبيرة وحزام الربط خطوطها، وتعرض الصور تنسيقات مختلفة فوق ملابس بسيطة.",
+      "features_ar": [
+        "قصة طويلة مفتوحة",
+        "مظهر منقوش",
+        "جيوب كبيرة",
+        "حزام ربط ظاهر"
+      ],
+      "fabric_comp_ar": "",
+      "care_ar": [],
+      "measurements_ar": "",
+      "fit_fr": "Taille unique : du 36 au 46.",
+      "fit_en": "One size: EU 36 to 46.",
+      "fit_ar": "مقاس واحد: من 36 إلى 46 بالمقاسات الأوروبية."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "state": "completed",
+  "updated_at": "2026-10-11T11:21:04.930Z",
+  "completed": 8,
+  "total": 8,
+  "models": [
+    {
+      "sku": "HN-PREP-VZ01",
+      "id": "a8400440-ca7a-4d75-b7f0-bde963bc0491",
+      "name": "Veste courte zippée structurée"
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "id": "c65b3826-b9f1-465b-833d-710a7d5e51f8",
+      "name": "Veste ample à attaches décoratives"
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "id": "054e6f57-07ce-4dfe-915f-c34231bd84de",
+      "name": "Blazer à poignets contrastés"
+    },
+    {
+      "sku": "HN-PREP-ER04",
+      "id": "a52e1fd6-5bcd-41a6-8527-5bd69e2e81e8",
+      "name": "Ensemble à col rond et pantalon large"
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "id": "8b4e9da8-d9b1-45b3-be30-d1434089ef8d",
+      "name": "Cape courte à manches larges"
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "id": "b6d1b213-1dbd-4003-9ecc-bad6228bab44",
+      "name": "Ensemble zippé à tirette anneau"
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "id": "c9c7debc-6983-4cd7-9494-b685c4e7de0e",
+      "name": "Pantalon large à taille croisée"
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "id": "5484055d-97ef-455f-8220-9627cebd7363",
+      "name": "Gilet long texturé à ceinture"
+    }
+  ]
+}

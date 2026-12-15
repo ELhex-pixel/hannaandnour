@@ -1,0 +1,289 @@
+{
+  "completed_at": "2026-10-11T11:21:04.929Z",
+  "models": [
+    {
+      "sku": "HN-PREP-VZ01",
+      "id": "a8400440-ca7a-4d75-b7f0-bde963bc0491",
+      "slug": "veste-courte-zippee-structuree",
+      "name": "Veste courte zippée structurée",
+      "status": "draft_created",
+      "price_cents": 4290,
+      "variants": [
+        {
+          "id": "76deeb47-e33c-4d96-be2b-5a40db086f55",
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 14,
+          "barcode": "HN0000027"
+        },
+        {
+          "id": "78c89f32-9dd8-4468-833a-c5352e336c33",
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 13,
+          "barcode": "HN0000028"
+        }
+      ],
+      "photos": 4
+    },
+    {
+      "sku": "HN-PREP-VA02",
+      "id": "c65b3826-b9f1-465b-833d-710a7d5e51f8",
+      "slug": "veste-ample-attaches-decoratives",
+      "name": "Veste ample à attaches décoratives",
+      "status": "draft_created",
+      "price_cents": 4790,
+      "variants": [
+        {
+          "id": "b49a98d2-a604-4bfe-bd89-b1507e98ff03",
+          "color": "Beige",
+          "size": "Taille unique",
+          "stock": 15,
+          "barcode": "HN0000029"
+        },
+        {
+          "id": "38ea5014-9da6-402f-b17f-9a6654e846c3",
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 23,
+          "barcode": "HN0000030"
+        },
+        {
+          "id": "09aef7bb-daf7-4807-8f58-85feb21707de",
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 17,
+          "barcode": "HN0000031"
+        },
+        {
+          "id": "596acbeb-3d9b-45a8-b8b8-bfbe1d1e1c66",
+          "color": "Marron",
+          "size": "Taille unique",
+          "stock": 14,
+          "barcode": "HN0000032"
+        }
+      ],
+      "photos": 7
+    },
+    {
+      "sku": "HN-PREP-BL03",
+      "id": "054e6f57-07ce-4dfe-915f-c34231bd84de",
+      "slug": "blazer-poignets-contrastes",
+      "name": "Blazer à poignets contrastés",
+      "status": "draft_created",
+      "price_cents": 4490,
+      "variants": [
+        {
+          "id": "7ca3b4d3-844c-44e0-9569-590909d786f8",
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 16,
+          "barcode": "HN0000033"
+        },
+        {
+          "id": "200fbf1d-a359-450e-ad66-f03141379243",
+          "color": "Marron",
+          "size": "Taille unique",
+          "stock": 22,
+          "barcode": "HN0000034"
+        },
+        {
+          "id": "9c97b04b-02ae-4da8-9861-766f6efef086",
+          "color": "Bleu marine",
+          "size": "Taille unique",
+          "stock": 14,
+          "barcode": "HN0000035"
+        }
+      ],
+      "photos": 6
+    },
+    {
+      "sku": "HN-PREP-ER04",
+      "id": "a52e1fd6-5bcd-41a6-8527-5bd69e2e81e8",
+      "slug": "ensemble-col-rond-pantalon-large",
+      "name": "Ensemble à col rond et pantalon large",
+      "status": "draft_created",
+      "price_cents": 5990,
+      "variants": [
+        {
+          "id": "2fd630f6-0f6e-4875-910a-e34d1bd76ad3",
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 22,
+          "barcode": "HN0000036"
+        },
+        {
+          "id": "db45e3da-9215-4a50-b8c5-fb11f1f6be0a",
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 13,
+          "barcode": "HN0000037"
+        }
+      ],
+      "photos": 4
+    },
+    {
+      "sku": "HN-PREP-CA05",
+      "id": "8b4e9da8-d9b1-45b3-be30-d1434089ef8d",
+      "slug": "cape-courte-manches-larges",
+      "name": "Cape courte à manches larges",
+      "status": "draft_created",
+      "price_cents": 4990,
+      "variants": [
+        {
+          "id": "afaaa662-caa8-44b1-8dcb-1908de4eb1df",
+          "color": "Anthracite",
+          "size": "Taille unique",
+          "stock": 13,
+          "barcode": "HN0000038"
+        },
+        {
+          "id": "aaf0c6a2-5e04-4171-9ce2-d045ae917c50",
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 14,
+          "barcode": "HN0000039"
+        },
+        {
+          "id": "25fe2a79-058a-4680-9f1b-07e7c248e9ee",
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 24,
+          "barcode": "HN0000040"
+        },
+        {
+          "id": "4291a327-46df-43b3-8186-30126f805d1e",
+          "color": "Bleu marine",
+          "size": "Taille unique",
+          "stock": 20,
+          "barcode": "HN0000041"
+        },
+        {
+          "id": "9a78e27c-6b58-43e9-a91b-0c6139a81d20",
+          "color": "Bordeaux",
+          "size": "Taille unique",
+          "stock": 20,
+          "barcode": "HN0000042"
+        },
+        {
+          "id": "70ccd4b7-cd5c-4f9d-b814-b287b8912faf",
+          "color": "Taupe",
+          "size": "Taille unique",
+          "stock": 15,
+          "barcode": "HN0000043"
+        },
+        {
+          "id": "6b1efe0c-b5f6-4887-be4d-f7a38ad7bfbc",
+          "color": "Marron",
+          "size": "Taille unique",
+          "stock": 21,
+          "barcode": "HN0000044"
+        }
+      ],
+      "photos": 13
+    },
+    {
+      "sku": "HN-PREP-EZ06",
+      "id": "b6d1b213-1dbd-4003-9ecc-bad6228bab44",
+      "slug": "ensemble-zip-tirette-anneau",
+      "name": "Ensemble zippé à tirette anneau",
+      "status": "draft_created",
+      "price_cents": 5990,
+      "variants": [
+        {
+          "id": "6555a402-bd48-434d-9847-ae2e83679b48",
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 20,
+          "barcode": "HN0000045"
+        },
+        {
+          "id": "26f3f8e2-294f-4512-810e-844e0456eb0e",
+          "color": "Gris clair",
+          "size": "Taille unique",
+          "stock": 14,
+          "barcode": "HN0000046"
+        },
+        {
+          "id": "bc8ae0e3-6ca4-49d6-a69e-e4b15664d964",
+          "color": "Taupe",
+          "size": "Taille unique",
+          "stock": 20,
+          "barcode": "HN0000047"
+        }
+      ],
+      "photos": 6
+    },
+    {
+      "sku": "HN-PREP-PT07",
+      "id": "c9c7debc-6983-4cd7-9494-b685c4e7de0e",
+      "slug": "pantalon-large-taille-croisee",
+      "name": "Pantalon large à taille croisée",
+      "status": "draft_created",
+      "price_cents": 3290,
+      "variants": [
+        {
+          "id": "7f85db19-90e6-4323-af6a-89d7395f6694",
+          "color": "Gris",
+          "size": "Taille unique",
+          "stock": 21,
+          "barcode": "HN0000048"
+        },
+        {
+          "id": "a067f1dc-72b2-48be-80d9-345de351e40a",
+          "color": "Bordeaux",
+          "size": "Taille unique",
+          "stock": 20,
+          "barcode": "HN0000049"
+        },
+        {
+          "id": "b4445925-fe0a-44b3-88b9-0f369f59a0ed",
+          "color": "Taupe",
+          "size": "Taille unique",
+          "stock": 13,
+          "barcode": "HN0000050"
+        },
+        {
+          "id": "d4dc42b9-38eb-46a4-be9f-a37102e444a4",
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 15,
+          "barcode": "HN0000051"
+        }
+      ],
+      "photos": 7
+    },
+    {
+      "sku": "HN-PREP-GL08",
+      "id": "5484055d-97ef-455f-8220-9627cebd7363",
+      "slug": "gilet-long-texture-ceinture",
+      "name": "Gilet long texturé à ceinture",
+      "status": "draft_created",
+      "price_cents": 6990,
+      "variants": [
+        {
+          "id": "e1ff03bc-f9f5-4a4d-b5b7-448d1a4f6fd2",
+          "color": "Noir",
+          "size": "Taille unique",
+          "stock": 14,
+          "barcode": "HN0000052"
+        },
+        {
+          "id": "9a6cd087-e0fb-4720-a579-4a8fc84111c7",
+          "color": "Beige",
+          "size": "Taille unique",
+          "stock": 23,
+          "barcode": "HN0000053"
+        },
+        {
+          "id": "92cb8ab2-1a5b-4681-bc70-d9ef62d672c4",
+          "color": "Rose",
+          "size": "Taille unique",
+          "stock": 22,
+          "barcode": "HN0000054"
+        }
+      ],
+      "photos": 6
+    }
+  ]
+}
