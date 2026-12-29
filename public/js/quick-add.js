@@ -84,7 +84,7 @@
   }
   function render(preserve, message) {
     title.textContent = HN.productName(product);
-    price.textContent = currency.symbol + (product.price_cents / 100).toFixed(2);
+    price.textContent = HN.money(product.price_cents);
     variantField.heading.textContent = tr('quickAddVariantLabel'); colorField.heading.textContent = tr('colorLabel'); sizeField.heading.textContent = tr('sizeLabel');
     closeButton.textContent = tr('quickAddClose');
     refreshButton.textContent = tr('quickAddRefresh');

@@ -282,8 +282,11 @@
     return modal;
   }
 
+  function foldSearch(value) {
+    return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
   function searchMatches(p, q) {
-    const query = String(q || '').toLowerCase().trim();
+    const query = foldSearch(q).trim();
     if (!query) return false;
     const fields = [
       p.name_en, p.name_fr, p.name_ar, p.name,
@@ -291,9 +294,9 @@
       p.category
     ];
     return fields.some(function (f) {
-      return f && String(f).toLowerCase().indexOf(query) >= 0;
+      return f && foldSearch(f).indexOf(query) >= 0;
     }) || [].concat(p.colors || [], p.occasions || [], p.sizes || []).some(function (t) {
-      return t && String(t).toLowerCase().indexOf(query) >= 0;
+      return t && foldSearch(t).indexOf(query) >= 0;
     });
   }
 
@@ -362,8 +365,16 @@
         return;
       }
       results.textContent=tr('mobileSearching');
-      window.HN.request(window.HN.api('products') + '?q=' + encodeURIComponent(query) + '&limit=12')
-        .then(function (data) { if (revision !== searchRevision) return; window.HN.rememberProducts(data.products || []); renderSearchResults(data.products || [], query, results); })
+      var request = window.HN.request(window.HN.api('products') + '?q=' + encodeURIComponent(query) + '&limit=12')
+        .then(function (data) {
+          if (!data || !Array.isArray(data.products)) throw new Error('search unavailable');
+          return data.products;
+        });
+      var bounded = Promise.race([request, new Promise(function (resolve, reject) {
+        setTimeout(function () { reject(new Error('search timeout')); }, 6000);
+      })]);
+      bounded
+        .then(function (products) { if (revision !== searchRevision) return; window.HN.rememberProducts(products); renderSearchResults(products, query, results); })
         .catch(function () { if (revision !== searchRevision) return; const all = window.HN.products() || []; renderSearchResults(all.filter(function (p) { return searchMatches(p, query); }).slice(0, 12), query, results); });
     }
 

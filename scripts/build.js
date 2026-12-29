@@ -154,7 +154,7 @@ async function build() {
       if ($('script[src="js/i18n.js"]').length && !$('script[src="js/shipping-country.js"]').length) $('script[src="js/shipping-rules.js"]').after('<script src="js/shipping-country.js"></script>');
       $('script[src="js/stock-codes.js"]').attr('data-engine-src',assets['/js/stock-codes-engine.js']);
       prepareLivePage($, file);
-      if(['about.html','blog.html','blog-post.html','contact.html','privacy.html','terms.html','size-guide.html','reset.html','success.html','404.html','account.html'].includes(file))$('body').attr('data-catalog-on-demand','');
+      if(['about.html','blog.html','blog-post.html','contact.html','privacy.html','terms.html','cgv.html','mentions-legales.html','size-guide.html','reset.html','success.html','404.html','account.html'].includes(file))$('body').attr('data-catalog-on-demand','');
       cleanPublicLinks($);
       brandIcons($);
       $('body').attr('data-site-origin', new URL(origin).origin);

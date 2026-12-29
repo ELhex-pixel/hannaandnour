@@ -141,7 +141,7 @@ test('la fenêtre ouverte synchronise les prix et variantes admin toutes les 15 
   await mock.poll();
   assert.equal(mock.node('quickAddTitle').textContent, 'Cape mise à jour');
   const price = mock.nodes.find(node => node.className === 'quick-add-price');
-  assert.equal(price.textContent, '€25.00');
+  assert.equal(price.textContent, '25,00 €');
   assert.equal(mock.node('quickAddVariant').value, a.id);
   assert(mock.node('quickAddVariant').children.some(option => option.value === added.id && option.textContent.includes('12')));
   assert.equal(mock.node('quickAddStatus').textContent, translations.fr.quickAddPriceChanged);
@@ -193,7 +193,7 @@ test('la synchronisation ne tourne pas en arrière-plan et relit les données au
   mock.windowEvents.focus(); await settle(); assert.equal(mock.state.calls.length, before);
   mock.state.product.price_cents = 3000;
   mock.context.document.hidden = false; mock.context.document.dispatchEvent({ type: 'visibilitychange' }); await settle();
-  assert.equal(mock.nodes.find(node => node.className === 'quick-add-price').textContent, '€30.00');
+  assert.equal(mock.nodes.find(node => node.className === 'quick-add-price').textContent, '30,00 €');
   assert.equal(mock.pollTimers.size, 1);
   mock.context.window.HN_QUICK_ADD.close(); const closedCalls = mock.state.calls.length;
   mock.windowEvents.pageshow({ persisted: true }); await settle(); assert.equal(mock.state.calls.length, closedCalls);
@@ -218,7 +218,7 @@ test('la sélection modifiée pendant la lecture est conservée et les prix affi
   // The config request is already complete: the next sync confirms the new currency.
   mock.state.gates[0](); await refresh; assert.equal(mock.node('quickAddVariant').value, b.id);
   mock.state.wait = false; await mock.refresh();
-  assert.equal(mock.nodes.find(node => node.className === 'quick-add-price').textContent, '$20.00');
+  assert.equal(mock.nodes.find(node => node.className === 'quick-add-price').textContent, '20,00 $');
   assert.equal(mock.node('quickAddVariant').value, b.id);
   assert.equal(mock.HN.cart.list().length, 0);
 });

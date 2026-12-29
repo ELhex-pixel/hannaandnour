@@ -165,9 +165,20 @@
       if (sizeLabel) sizeLabel.textContent = productSizes.length ? productSizes[0] === 'Taille unique' ? tr('sizeOne') : productSizes[0] || tr('sizeUnspecified') : '';
     }
 
-    // Breadcrumb last crumb
-    var crumbs = document.querySelectorAll('.page-header-breadcrumb span');
-    if (crumbs.length) crumbs[crumbs.length - 1].textContent = HN.productName(p);
+    // Breadcrumb: category (filtered shop link) + product name. Never
+    // leave an empty link: hide the category crumb when unknown.
+    var crumbProduct = document.getElementById('breadcrumbProduct');
+    if (crumbProduct) crumbProduct.textContent = HN.productName(p);
+    var crumbCategory = document.getElementById('breadcrumbCategory');
+    if (crumbCategory) {
+      var catLabel = p.category ? tr(HN.catKey(p.category)) : '';
+      var showCat = !!(p.category && catLabel && catLabel !== tr('allProducts'));
+      crumbCategory.textContent = showCat ? catLabel : '';
+      crumbCategory.href = showCat ? 'shop.html?category=' + encodeURIComponent(p.category) : 'shop.html';
+      crumbCategory.hidden = !showCat;
+      var sep = crumbCategory.nextElementSibling;
+      if (sep && sep.tagName === 'SPAN') sep.hidden = !showCat;
+    }
 
     // Title
     document.title = HN.productName(p) + ' | Hanna & Nour';

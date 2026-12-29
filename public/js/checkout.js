@@ -89,6 +89,10 @@
         return cur.symbol + ' ' + v;
       }
     }
+    if (HN.lang && HN.lang() === 'fr') {
+      var parts = v.toFixed(2).split('.');
+      return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + ',' + parts[1] + ' ' + cur.symbol;
+    }
     return cur.symbol + v.toFixed(2);
   }
 
@@ -182,7 +186,7 @@
       html += '<div style="display: flex; gap: var(--spacing-md); align-items: center;">' +
         '<img src="' + esc(HN.image(it.image || 'images/hero.jpg', 160)) + '" alt="" decoding="async" style="width: 60px; height: 80px; object-fit: cover; border-radius: var(--radius-sm);">' +
         '<div style="flex: 1;"><p style="font-size: 0.9375rem; font-weight: 600;">' + esc(localizedName(it)) + '</p>' +
-        (variant ? '<p style="font-size: 0.875rem; color: var(--color-gray);">' + esc(variant) + ' \u2022 Qty: ' + (it.qty || 1) + '</p>' : '') +
+        (variant ? '<p style="font-size: 0.875rem; color: var(--color-gray);">' + esc(variant) + ' \u2022 ' + tr('qtyShort') + ' : ' + (it.qty || 1) + '</p>' : '') +
         '</div><span>' + formatMoney(it.priceCents) + '</span></div>';
     }
     holder.innerHTML = html;
@@ -390,6 +394,12 @@
 
   function syncAlgeriaUI() {
     var isDz = dzMode();
+    var stateGroup = document.getElementById('stateGroup');
+    if (stateGroup) {
+      var hideState = isDz || state.country === 'FR';
+      stateGroup.hidden = hideState;
+      if (hideState && !isDz) { var stateInput = document.getElementById('state'); if (stateInput) stateInput.value = ''; }
+    }
     var dz = document.getElementById('dzAddress');
     if (dz) dz.hidden = !isDz;
     ['intlAddress', 'addressGroup', 'address2Group', 'postalGroup'].forEach(function (id) {

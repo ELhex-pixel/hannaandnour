@@ -42,10 +42,11 @@
       linkLoyalty: 'Loyalty Program',
       linkPress: 'Press',
       linkCookies: 'Cookies',
-      footerCity: 'Paris, France',
+      footerCity: 'Nanterre, France',
       footerWebsite: 'hannanour.com',
       linkPrivacy: 'Privacy Policy',
-      linkTerms: 'Terms of Service',
+      linkTerms: 'Terms of Sale',
+      linkLegal: 'Legal Notice',
       footerCopyright: '\u00A9 2026 Hanna & Nour. All rights reserved.',
       scrollTopLabel: 'Back to top',
       socialInstagram: 'Instagram',
@@ -531,7 +532,7 @@
       stripeNoteStrong: 'Secure payment: ',
       stripeNote: 'after placing your order you will be redirected securely to Stripe Checkout to complete your payment. Your card details never touch this site.',
       searchPlaceholder: 'Search products...',
-      searchEmpty: 'Type at least 2 characters to search the catalog.',
+      searchEmpty: 'No results for this search.',
       wishlistEmpty: 'Your wishlist is empty. Tap the heart on any product to save it here.',
       orderPaid: 'Paid',
       orderPending: 'Awaiting payment — unpaid',
@@ -664,10 +665,11 @@
       linkLoyalty: 'Programme fidélité',
       linkPress: 'Presse',
       linkCookies: 'Cookies',
-      footerCity: 'Paris, France',
+      footerCity: 'Nanterre, France',
       footerWebsite: 'hannanour.com',
       linkPrivacy: 'Politique de confidentialité',
-      linkTerms: 'Conditions générales',
+      linkTerms: 'Conditions générales de vente',
+      linkLegal: 'Mentions légales',
       scrollTopLabel: 'Retour en haut',
       socialInstagram: 'Instagram',
       socialFacebook: 'Facebook',
@@ -1133,7 +1135,7 @@
       stripeNoteStrong: 'Paiement sécurisé : ',
       stripeNote: 'après avoir passé commande, vous serez redirigée de façon sécurisée vers Stripe Checkout pour finaliser votre paiement. Vos données de carte ne transitent jamais par ce site.',
       searchPlaceholder: 'Rechercher un produit...',
-      searchEmpty: 'Saisissez au moins 2 caractères pour parcourir le catalogue.',
+      searchEmpty: 'Aucun résultat pour cette recherche.',
       wishlistEmpty: 'Votre liste de souhaits est vide. Touchez le cœur sur n\'importe quel produit pour l\'enregistrer ici.',
       orderPaid: 'Payée',
       orderPending: 'En attente de paiement — non payée',
@@ -1266,10 +1268,11 @@
       linkLoyalty: 'برنامج الولاء',
       linkPress: 'الصحافة',
       linkCookies: 'ملفات تعريف الارتباط',
-      footerCity: 'باريس، فرنسا',
+      footerCity: 'نانتير، فرنسا',
       footerWebsite: 'hannanour.com',
       linkPrivacy: 'سياسة الخصوصية',
-      linkTerms: 'شروط الخدمة',
+      linkTerms: 'شروط البيع',
+      linkLegal: 'الإشعارات القانونية',
       scrollTopLabel: 'العودة إلى الأعلى',
       socialInstagram: 'إنستغرام',
       socialFacebook: 'فيسبوك',
@@ -1735,7 +1738,7 @@
       stripeNoteStrong: 'دفع آمن: ',
       stripeNote: 'بعد تأكيد طلبك، سيتم توجيهك بأمان إلى صفحة سترايب لإتمام الدفع. بيانات بطاقتك لا تصل إلى هذا الموقع أبدًا.',
       searchPlaceholder: 'ابحثي عن منتج...',
-      searchEmpty: 'اكتبي حرفين على الأقل لتصفح الكتالوج.',
+      searchEmpty: 'لا توجد نتائج لهذا البحث.',
       wishlistEmpty: 'قائمة المفضلة فارغة. اضغطي على القلب في أي منتج لحفظه هنا.',
       orderPaid: 'مُدفوع',
       orderPending: 'بانتظار الدفع — غير مدفوع',
@@ -1917,9 +1920,9 @@
     b4Body: 'يبدأ الأسلوب الشخصي بالقطع التي تمنح شعوراً بالراحة. قد تلهم صيحات الموضة الاختيار، لكنها لا تحل محله.\n\nاختيار الألوان والقصات والتنسيقات المفضلة يساعد على بناء مجموعة سهلة التنسيق لمختلف لحظات اليوم.\n\nالأهم هو تنسيق ملابس تعكس الشخصية وتناسب الاحتياجات والتفضيلات.',
     b6Body: 'للمناسبات الخاصة، يمكن البدء بقطعة محببة، مثل قصة انسيابية أو طقم متناسق أو سترة.\n\nيساعد التفكير في المكان والطقس والوقت المخصص للوقوف والتنقل على اختيار تنسيق يحافظ على الراحة.\n\nتكتمل الإطلالة بإكسسوارات وألوان مناسبة للذوق الشخصي. وقد تكفي تفاصيل بسيطة لمنح التنسيق طابعاً مختلفاً.'
   });
-  Object.assign(DICT.fr, { catSets: 'Ensembles', catJumpsuits: 'Combinaisons', catTracksuits: 'Survêtements', catTshirts: 'T-shirts', catShirts: 'Chemises', catBlouses: 'Blouses et tuniques', catCardigans: 'Gilets et cardigans', catSweatshirts: 'Sweats', catHoodies: 'Sweats à capuche', catCoats: 'Manteaux', catCapes: 'Capes et ponchos', catVests: 'Vestes sans manches', catJeans: 'Jeans', catShorts: 'Shorts et bermudas' });
-  Object.assign(DICT.en, { catSets: 'Matching sets', catJumpsuits: 'Jumpsuits', catTracksuits: 'Tracksuits', catTshirts: 'T-shirts', catShirts: 'Shirts', catBlouses: 'Blouses and tunics', catCardigans: 'Cardigans', catSweatshirts: 'Sweatshirts', catHoodies: 'Hoodies', catCoats: 'Coats', catCapes: 'Capes and ponchos', catVests: 'Sleeveless jackets', catJeans: 'Jeans', catShorts: 'Shorts' });
-  Object.assign(DICT.ar, { catSets: 'أطقم', catJumpsuits: 'بدلات قطعة واحدة', catTracksuits: 'أطقم رياضية', catTshirts: 'تيشيرتات', catShirts: 'قمصان', catBlouses: 'بلوزات وتونيكات', catCardigans: 'كارديغان', catSweatshirts: 'سويت شيرت', catHoodies: 'هوديز', catCoats: 'معاطف', catCapes: 'كابات وبونشو', catVests: 'سترات بلا أكمام', catJeans: 'جينز', catShorts: 'شورتات' });
+  Object.assign(DICT.fr, { catSets: 'Ensembles', catJumpsuits: 'Combinaisons', catTracksuits: 'Survêtements', catTshirts: 'T-shirts', catShirts: 'Chemises', catBlouses: 'Blouses et tuniques', catCardigans: 'Gilets et cardigans', catSweatshirts: 'Sweats', catHoodies: 'Sweats à capuche', catCoats: 'Manteaux', catCapes: 'Capes et ponchos', catVests: 'Vestes sans manches', catJeans: 'Jeans', catShorts: 'Shorts et bermudas', collSetsDesc: 'Des ensembles prêts à porter, du quotidien aux occasions', collDressesDesc: 'Des robes fluides et élégantes', collKnitwearDesc: 'Pulls et mailles doux à associer', qtyShort: 'Qté' });
+  Object.assign(DICT.en, { catSets: 'Matching sets', catJumpsuits: 'Jumpsuits', catTracksuits: 'Tracksuits', catTshirts: 'T-shirts', catShirts: 'Shirts', catBlouses: 'Blouses and tunics', catCardigans: 'Cardigans', catSweatshirts: 'Sweatshirts', catHoodies: 'Hoodies', catCoats: 'Coats', catCapes: 'Capes and ponchos', catVests: 'Sleeveless jackets', catJeans: 'Jeans', catShorts: 'Shorts', collSetsDesc: 'Ready-to-wear matching sets, from everyday to occasions', collDressesDesc: 'Flowing, elegant dresses', collKnitwearDesc: 'Soft knits to mix and match', qtyShort: 'Qty' });
+  Object.assign(DICT.ar, { catSets: 'أطقم', catJumpsuits: 'بدلات قطعة واحدة', catTracksuits: 'أطقم رياضية', catTshirts: 'تيشيرتات', catShirts: 'قمصان', catBlouses: 'بلوزات وتونيكات', catCardigans: 'كارديغان', catSweatshirts: 'سويت شيرت', catHoodies: 'هوديز', catCoats: 'معاطف', catCapes: 'كابات وبونشو', catVests: 'سترات بلا أكمام', catJeans: 'جينز', catShorts: 'شورتات', collSetsDesc: 'أطقم جاهزة للارتداء لكل يوم ومناسبة', collDressesDesc: 'فساتين انسيابية وأنيقة', collKnitwearDesc: 'كنزات ناعمة سهلة التنسيق', qtyShort: 'الكمية' });
   Object.assign(DICT.fr, { brandName: 'Hanna & Nour', languageLabel: 'Choisir la langue', themeLight: 'Passer en mode clair', themeDark: 'Passer en mode sombre' });
   Object.assign(DICT.en, { brandName: 'Hanna & Nour', languageLabel: 'Choose language', themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode' });
   Object.assign(DICT.ar, { brandName: 'هناء و نور', languageLabel: 'اختيار اللغة', themeLight: 'التبديل إلى الوضع الفاتح', themeDark: 'التبديل إلى الوضع الداكن' });
@@ -2027,7 +2030,7 @@
     var sym = window.HN && typeof window.HN.symbol === 'function' ? window.HN.symbol() : '$';
     var v = typeof cents==='number'?cents/100:Math.round(SHIP_THRESHOLD * 100) / 100;
     var amount = (v % 1 === 0) ? String(v) : v.toFixed(2);
-    if (lang === 'fr') return amount + ' ' + sym;
+    if (lang === 'fr') return amount.replace('.', ',') + ' ' + sym;
     if (lang === 'ar') return amount + ' ' + (sym === '$' ? 'دولارًا' : sym);
     return sym + amount;
   }

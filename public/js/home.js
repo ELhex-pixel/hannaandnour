@@ -55,10 +55,16 @@
   function renderCollections(home) {
     var grid = document.querySelector('[data-feed="collections"]');
     if (!grid) return;
-    if (!home || !Array.isArray(home.collections) || !home.collections.length) { grid.textContent = ''; HN.loaded(grid); return; }
-    var html = home.collections.map(function (c) {
+    // No admin-curated collections: fall back to categories that exist in
+    // the real catalog instead of promising hijabs/abayas/prayer wear.
+    var list = home && Array.isArray(home.collections) && home.collections.length ? home.collections : [
+      { title: HN.tr('catSets'), subtitle: HN.tr('collSetsDesc'), image: 'images/hero.jpg', url: 'shop.html?category=set' },
+      { title: HN.tr('catDresses'), subtitle: HN.tr('collDressesDesc'), image: 'images/modest-dress.jpg', url: 'shop.html?category=dress' },
+      { title: HN.tr('catKnitwear'), subtitle: HN.tr('collKnitwearDesc'), image: 'images/craftsmanship.jpg', url: 'shop.html?category=knitwear' }
+    ];
+    var html = list.map(function (c) {
       return '<a href="' + esc(c.url || 'collections.html') + '" class="collection-card">' +
-        '<img src="' + esc(HN.image(c.image || 'images/hero.jpg', 480)) + '" alt="" loading="lazy" decoding="async">' +
+        '<img src="' + esc(HN.image ? HN.image(c.image || 'images/hero.jpg', 480) : (c.image || 'images/hero.jpg')) + '" alt="" loading="lazy" decoding="async">' +
         '<div class="collection-card-overlay">' +
         '<h3 class="collection-card-title">' + esc(c.title || '') + '</h3>' +
         '<p class="collection-card-desc">' + esc(c.subtitle || '') + '</p>' +

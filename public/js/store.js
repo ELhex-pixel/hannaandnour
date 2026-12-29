@@ -125,6 +125,11 @@
       var whole = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
       return CURRENCY_SYMBOL + ' ' + whole + (parts[1] === '00' ? '' : ',' + parts[1]);
     }
+    if (currentLang() === 'fr') {
+      var frParts = v.toFixed(2).split('.');
+      var frWhole = frParts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      return frWhole + ',' + frParts[1] + ' ' + CURRENCY_SYMBOL;
+    }
     return CURRENCY_SYMBOL + v.toFixed(2);
   }
 
@@ -426,6 +431,20 @@
     return { hijab: 'catHijabs', abaya: 'catAbayas', dress: 'catDresses', prayer: 'catPrayerWear', accessory: 'catAccessories', knitwear: 'catKnitwear', jacket: 'catJackets', skirt: 'catSkirts', top: 'catTops', trousers: 'catTrousers' }[cat] || 'allProducts';
   }
 
+  // Total sellable stock from the API variants. Returns null when the
+  // product carries no variant data (static fallback): never claim a
+  // stock state we do not know.
+  function stockTotal(p) {
+    var rows = p && Array.isArray(p.variants) ? p.variants
+      : p && Array.isArray(p.product_variants) ? p.product_variants : null;
+    if (!rows || !rows.length) return null;
+    var total = 0, known = false;
+    rows.forEach(function (v) {
+      if (v && v.active === true && Number.isInteger(v.stock)) { total += Math.max(0, v.stock); known = true; }
+    });
+    return known ? total : null;
+  }
+
   function badgeFor(p) {
     if (p && p.is_bestseller) return 'Bestseller';
     var b = p && p.badge;
@@ -470,6 +489,10 @@
     var price = money(p.price_cents);
     var original = p.compare_at_price_cents ? money(p.compare_at_price_cents) : null;
     var badge = badgeFor(p);
+    var stock = stockTotal(p);
+    var soldOut = stock === 0;
+    var stockBadge = soldOut ? tr('stockOut')
+      : stock !== null && stock <= 5 ? tr('stockLow', { n: stock }) : null;
     var info = cardReviewInfo(p);
     var stars = info ? Math.round(info.rating) : 0;
     if (stars < 1) stars = 0;
@@ -481,13 +504,14 @@
       : '';
 
     return '' +
-      '<div class="product-card" data-slug="' + escAttr(p.slug) + '" data-category="' + escAttr(p.category) + '" data-price-cents="' + (p.price_cents || 0) + '" data-rating="' + (p.rating || 0) + '">' +
+      '<div class="product-card' + (soldOut ? ' product-card--soldout' : '') + '" data-slug="' + escAttr(p.slug) + '" data-category="' + escAttr(p.category) + '" data-price-cents="' + (p.price_cents || 0) + '" data-rating="' + (p.rating || 0) + '">' +
       '  <a href="' + link + '" class="product-card-image" style="display:block;">' +
       '    <img src="' + escAttr(image) + '"' + responsive + ' alt="' + escAttr(name) + '" loading="' + (index >= 4 ? 'lazy' : 'eager') + '" decoding="async">' +
-      (badge ? '    <span class="product-badge">' + escAttr(badge) + '</span>' : '') +
+      (stockBadge ? '    <span class="product-badge product-badge--stock' + (soldOut ? ' product-badge--soldout' : '') + '">' + escAttr(stockBadge) + '</span>'
+        : badge ? '    <span class="product-badge">' + escAttr(badge) + '</span>' : '') +
       '  </a>' +
       '  <button class="product-wishlist" aria-label="' + escAttr(tr('wishAdd')) + '"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>' +
-      '  <div class="product-card-quick-add"><button class="btn btn-primary btn-sm">' + escAttr(tr('quickAdd')) + '</button></div>' +
+      '  <div class="product-card-quick-add"><button class="btn btn-primary btn-sm"' + (soldOut ? ' disabled aria-disabled="true"' : '') + '>' + escAttr(soldOut ? tr('stockOut') : tr('quickAdd')) + '</button></div>' +
       '  <div class="product-card-info">' +
       '    <span class="product-card-category">' + escAttr(tr(catKey(p.category))) + '</span>' +
       '    <a href="' + link + '"><h3 class="product-card-title">' + escAttr(name) + '</h3></a>' +
@@ -743,6 +767,7 @@
     rememberProducts: function (products) { products.forEach(function (p) { var index = productsList.findIndex(function (existing) { return existing.slug === p.slug; }); if (index >= 0) productsList[index] = Object.assign({}, productsList[index], p); else productsList.push(p); }); },
     getProduct: getProduct,
     card: buildCard,
+    stockTotal: stockTotal,
     catKey: catKey,
     products: function () { return productsList; },
     cart: {

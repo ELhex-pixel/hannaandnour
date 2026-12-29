@@ -12,4 +12,6 @@
   <url><loc>https://hannanour.com/account.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://hannanour.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://hannanour.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://hannanour.com/cgv.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://hannanour.com/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>

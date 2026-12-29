@@ -4152,6 +4152,10 @@ h1, h2, h3 { font-style: italic; font-weight: 500; }
 }
 .product-card-quick-add { padding: var(--spacing-md); }
 .product-card-quick-add .btn { border-radius: 999px; }
+.product-badge--soldout { background: #8A2A2A; color: #FFF7F0; }
+.product-badge--stock:not(.product-badge--soldout) { background: #B7791F; color: #FFF9EF; }
+.product-card--soldout .product-card-image img { filter: grayscale(0.55); opacity: 0.75; }
+.product-card-quick-add .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 .product-card-category { color: var(--color-gold); font-size: 0.7rem; letter-spacing: 0.14em; }
 .product-card-title { font-style: italic; font-size: 1.15rem; font-weight: 500; }
 .product-price-current { font-size: 1.05rem; font-weight: 600; }

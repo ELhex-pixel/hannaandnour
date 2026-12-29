@@ -118,6 +118,10 @@
       var parts = v.toFixed(2).split('.');
       return 'DA\u00A0' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + (parts[1] === '00' ? '' : ',' + parts[1]);
     }
+    if (window.HN && HN.lang && HN.lang() === 'fr') {
+      var fr = v.toFixed(2).split('.');
+      return fr[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + ',' + fr[1] + ' ' + (currency === 'eur' ? '\u20AC' : '$');
+    }
     return (currency === 'eur' ? '\u20AC' : '$') + v.toFixed(2);
   }
 
